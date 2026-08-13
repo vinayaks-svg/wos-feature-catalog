@@ -1,0 +1,616 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Stackbox Warehouse Operating System — complete feature catalog across yard, inbound, outbound, inventory and automation.">
+<meta name="robots" content="noindex,nofollow">
+<style>*{box-sizing:border-box}body{margin:0}</style>
+<title>Stackbox WOS — Feature Catalog</title>
+</head>
+<body>
+<style>
+  :root {
+    --ground: #eef1f5;
+    --surface: #ffffff;
+    --surface-2: #f6f8fb;
+    --ink: #161b22;
+    --ink-soft: #47515f;
+    --ink-faint: #6b7684;
+    --line: #d7dde6;
+    --line-soft: #e6eaf0;
+    --accent: #2b5cd8;
+    --accent-soft: #e7eefc;
+    --amber: #a56712;
+    --amber-soft: #f7edd9;
+    --teal: #0f766e;
+    --teal-soft: #dbefec;
+    --grid-line: rgba(43,92,216,0.06);
+    --shadow: 0 1px 2px rgba(20,30,50,0.05), 0 8px 24px -16px rgba(20,30,50,0.22);
+    --mono: ui-monospace, "SF Mono", "SFMono-Regular", "Cascadia Code", "JetBrains Mono", Menlo, Consolas, monospace;
+    --sans: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --ground: #0d1117;
+      --surface: #161b22;
+      --surface-2: #1b2029;
+      --ink: #e7ebf1;
+      --ink-soft: #a9b3c1;
+      --ink-faint: #7c8695;
+      --line: #2b323d;
+      --line-soft: #232932;
+      --accent: #6f9bff;
+      --accent-soft: #1a2740;
+      --amber: #d9a648;
+      --amber-soft: #2e2716;
+      --teal: #4fc7b8;
+      --teal-soft: #122a28;
+      --grid-line: rgba(111,155,255,0.07);
+      --shadow: 0 1px 2px rgba(0,0,0,0.4), 0 10px 30px -18px rgba(0,0,0,0.7);
+    }
+  }
+  :root[data-theme="light"] {
+    --ground: #eef1f5; --surface: #ffffff; --surface-2: #f6f8fb; --ink: #161b22;
+    --ink-soft: #47515f; --ink-faint: #6b7684; --line: #d7dde6; --line-soft: #e6eaf0;
+    --accent: #2b5cd8; --accent-soft: #e7eefc; --amber: #a56712; --amber-soft: #f7edd9;
+    --teal: #0f766e; --teal-soft: #dbefec; --grid-line: rgba(43,92,216,0.06);
+    --shadow: 0 1px 2px rgba(20,30,50,0.05), 0 8px 24px -16px rgba(20,30,50,0.22);
+  }
+  :root[data-theme="dark"] {
+    --ground: #0d1117; --surface: #161b22; --surface-2: #1b2029; --ink: #e7ebf1;
+    --ink-soft: #a9b3c1; --ink-faint: #7c8695; --line: #2b323d; --line-soft: #232932;
+    --accent: #6f9bff; --accent-soft: #1a2740; --amber: #d9a648; --amber-soft: #2e2716;
+    --teal: #4fc7b8; --teal-soft: #122a28; --grid-line: rgba(111,155,255,0.07);
+    --shadow: 0 1px 2px rgba(0,0,0,0.4), 0 10px 30px -18px rgba(0,0,0,0.7);
+  }
+
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--ground);
+    color: var(--ink);
+    font-family: var(--sans);
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+  .wrap { max-width: 1160px; margin: 0 auto; padding: 0 24px 80px; }
+
+  /* ---------- Header ---------- */
+  header.hero {
+    position: relative;
+    padding: 56px 24px 40px;
+    background:
+      linear-gradient(var(--grid-line) 1px, transparent 1px) 0 0 / 100% 32px,
+      linear-gradient(90deg, var(--grid-line) 1px, transparent 1px) 0 0 / 32px 100%,
+      var(--surface);
+    border-bottom: 1px solid var(--line);
+  }
+  .hero-inner { max-width: 1160px; margin: 0 auto; }
+  .eyebrow {
+    font-family: var(--mono);
+    font-size: 12px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin: 0 0 14px;
+    display: flex; align-items: center; gap: 10px;
+  }
+  .eyebrow::before {
+    content: ""; width: 26px; height: 2px; background: var(--accent); display: inline-block;
+  }
+  h1 {
+    font-size: clamp(30px, 4.4vw, 46px);
+    line-height: 1.04;
+    letter-spacing: -0.022em;
+    font-weight: 800;
+    margin: 0 0 14px;
+    text-wrap: balance;
+    max-width: 20ch;
+  }
+  .lede {
+    font-size: 17px;
+    color: var(--ink-soft);
+    max-width: 62ch;
+    margin: 0 0 30px;
+  }
+  .lede code {
+    font-family: var(--mono); font-size: 0.86em; background: var(--surface-2);
+    border: 1px solid var(--line-soft); border-radius: 5px; padding: 1px 5px;
+  }
+  .statrow {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+    gap: 1px;
+    background: var(--line);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    overflow: hidden;
+  }
+  .stat { background: var(--surface); padding: 16px 18px; }
+  .stat .n {
+    font-size: 28px; font-weight: 800; letter-spacing: -0.02em;
+    font-variant-numeric: tabular-nums; line-height: 1;
+  }
+  .stat .l {
+    font-family: var(--mono); font-size: 10.5px; letter-spacing: 0.1em;
+    text-transform: uppercase; color: var(--ink-faint); margin-top: 8px;
+  }
+
+  /* ---------- Layers strip ---------- */
+  .layers { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin: 34px 0 6px; }
+  @media (max-width: 720px) { .layers { grid-template-columns: 1fr; } }
+  .layer {
+    background: var(--surface); border: 1px solid var(--line); border-radius: 12px;
+    padding: 18px 18px 16px; box-shadow: var(--shadow);
+  }
+  .layer h3 { margin: 0 0 4px; font-size: 15px; letter-spacing: -0.01em; display: flex; align-items: center; gap: 9px; }
+  .layer .tag { font-family: var(--mono); font-size: 10px; color: var(--ink-faint); letter-spacing: 0.05em; }
+  .layer p { margin: 8px 0 0; font-size: 13.5px; color: var(--ink-soft); }
+  .dot { width: 9px; height: 9px; border-radius: 50%; flex: none; }
+  .dot.p { background: var(--accent); }
+  .dot.m { background: var(--teal); }
+  .dot.e { background: var(--amber); }
+
+  /* ---------- Legend ---------- */
+  .legend {
+    display: flex; flex-wrap: wrap; gap: 10px 22px; align-items: center;
+    margin: 30px 0 6px; padding: 14px 18px;
+    background: var(--surface-2); border: 1px solid var(--line-soft); border-radius: 10px;
+    font-size: 13px; color: var(--ink-soft);
+  }
+  .legend b { color: var(--ink); font-weight: 600; }
+
+  /* ---------- Section ---------- */
+  section { margin-top: 46px; }
+  .sec-head {
+    display: flex; align-items: baseline; gap: 14px; margin: 0 0 4px;
+    padding-bottom: 12px; border-bottom: 2px solid var(--ink);
+  }
+  .sec-num {
+    font-family: var(--mono); font-size: 13px; font-weight: 600; color: var(--accent);
+    font-variant-numeric: tabular-nums;
+  }
+  .sec-head h2 { font-size: 21px; letter-spacing: -0.02em; margin: 0; font-weight: 750; }
+  .sec-head .count { margin-left: auto; font-family: var(--mono); font-size: 12px; color: var(--ink-faint); }
+  .sec-desc { color: var(--ink-soft); font-size: 14px; margin: 14px 0 20px; max-width: 74ch; }
+
+  .grid {
+    display: grid; gap: 14px;
+    grid-template-columns: repeat(auto-fill, minmax(268px, 1fr));
+  }
+  .card {
+    background: var(--surface); border: 1px solid var(--line); border-radius: 11px;
+    padding: 15px 16px 14px; box-shadow: var(--shadow);
+    display: flex; flex-direction: column; gap: 8px;
+  }
+  .card-top { display: flex; align-items: flex-start; gap: 8px; }
+  .card h4 { margin: 0; font-size: 15px; letter-spacing: -0.01em; font-weight: 650; line-height: 1.25; }
+  .badges { margin-left: auto; display: flex; gap: 5px; flex: none; padding-top: 1px; }
+  .b {
+    font-family: var(--mono); font-size: 9.5px; font-weight: 600; letter-spacing: 0.04em;
+    padding: 2px 6px; border-radius: 5px; line-height: 1.4; white-space: nowrap;
+  }
+  .b.mob { background: var(--teal-soft); color: var(--teal); }
+  .b.v2 { background: var(--amber-soft); color: var(--amber); }
+  .card p { margin: 0; font-size: 13px; color: var(--ink-soft); }
+
+  /* ---------- Engine services ---------- */
+  .svc-grid { display: grid; gap: 12px; grid-template-columns: repeat(auto-fill, minmax(232px, 1fr)); }
+  .svc {
+    background: var(--surface); border: 1px solid var(--line); border-left: 3px solid var(--amber);
+    border-radius: 9px; padding: 13px 14px;
+  }
+  .svc h4 { margin: 0 0 4px; font-family: var(--mono); font-size: 13px; font-weight: 600; color: var(--ink); }
+  .svc p { margin: 0; font-size: 12.5px; color: var(--ink-soft); }
+
+
+  /* ---------- L2 expandable ---------- */
+  .grid { align-items: start; }
+  details.card { padding: 0; overflow: hidden; }
+  details.card > summary {
+    list-style: none; cursor: pointer; padding: 15px 16px 12px;
+    display: flex; flex-direction: column; gap: 8px;
+    transition: background 0.12s ease;
+  }
+  details.card > summary::-webkit-details-marker { display: none; }
+  details.card > summary:hover { background: var(--surface-2); }
+  details.card > summary:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+  details.card .cardfoot {
+    justify-content: flex-start;
+    display: flex; align-items: center; gap: 10px;
+    margin-top: 2px; padding-top: 8px; border-top: 1px dashed var(--line-soft);
+  }
+  .cue {
+    flex: none; font-family: var(--mono); font-size: 10px; font-weight: 600;
+    letter-spacing: 0.06em; text-transform: uppercase; color: var(--accent);
+    background: var(--accent-soft); border-radius: 5px; padding: 2px 7px;
+    display: inline-flex; align-items: center; gap: 5px; white-space: nowrap;
+  }
+  .chev { display: inline-block; transition: transform 0.15s ease; font-size: 9px; }
+  details[open] > summary .chev { transform: rotate(-180deg); }
+  details[open] > summary { background: var(--surface-2); }
+
+  ul.l2 {
+    margin: 0; padding: 4px 16px 14px 16px; list-style: none;
+    border-top: 1px solid var(--line-soft); background: var(--surface-2);
+  }
+  ul.l2 li {
+    display: flex; gap: 9px; align-items: baseline;
+    padding: 7px 0 6px; font-size: 12.5px; color: var(--ink-soft);
+    border-bottom: 1px solid var(--line-soft); line-height: 1.45;
+  }
+  ul.l2 li:last-child { border-bottom: 0; padding-bottom: 2px; }
+  .fx { flex: 1 1 auto; min-width: 0; }
+  .ft {
+    flex: none; font-family: var(--mono); font-size: 8.5px; font-weight: 700;
+    letter-spacing: 0.06em; padding: 2px 5px; border-radius: 4px;
+    line-height: 1.4; margin-top: 1px; white-space: nowrap;
+  }
+  .t-core { background: var(--accent-soft); color: var(--accent); }
+  .t-automation { background: var(--amber-soft); color: var(--amber); }
+  .t-integration { background: var(--teal-soft); color: var(--teal); }
+  .t-analytics { background: var(--accent-soft); color: var(--accent); opacity: 0.78; }
+  .t-extended { background: var(--line-soft); color: var(--ink-faint); }
+  .t-hardware { background: var(--amber-soft); color: var(--amber); opacity: 0.85; }
+  ul.l2 li.plain { padding-left: 2px; }
+  ul.l2 li.plain .fx::before {
+    content: "—"; color: var(--ink-faint); margin-right: 8px;
+  }
+
+  .bulkbar { display: flex; gap: 8px; margin: 16px 0 0; }
+  .bulkbar button {
+    font-family: var(--mono); font-size: 11px; font-weight: 600; letter-spacing: 0.05em;
+    text-transform: uppercase; color: var(--ink-soft); background: var(--surface);
+    border: 1px solid var(--line); border-radius: 7px; padding: 7px 12px; cursor: pointer;
+  }
+  .bulkbar button:hover { border-color: var(--accent); color: var(--accent); }
+  @media print { .bulkbar { display: none; } }
+  .hint {
+    font-size: 12.5px; color: var(--ink-faint); font-style: italic;
+    margin: 10px 0 0;
+  }
+
+
+  /* ---------- Print / PDF ---------- */
+  @media print {
+    :root { --ground: #fff; --surface: #fff; --surface-2: #fff; }
+    body { background: #fff; }
+    .wrap { max-width: none; padding: 0 12px 12px; }
+    header.hero { padding: 12px 12px 16px; background: #fff; }
+    details.card > summary { background: #fff !important; cursor: default; }
+    details.card > summary .chev { display: none; }
+    ul.l2 { display: block !important; background: #fff; }
+    details.card { break-inside: avoid; page-break-inside: avoid; }
+    section { break-before: auto; }
+    .legend, .layers { break-inside: avoid; }
+  }
+
+  footer {
+    margin-top: 60px; padding-top: 22px; border-top: 1px solid var(--line);
+    font-size: 12.5px; color: var(--ink-faint); display: flex; flex-wrap: wrap; gap: 6px 20px;
+  }
+  footer .mono { font-family: var(--mono); }
+  a { color: var(--accent); }
+</style>
+
+<header class="hero">
+  <div class="hero-inner">
+    <p class="eyebrow">Stackbox · Warehouse Operating System</p>
+    <h1>WMS WOS — Complete Feature Catalog</h1>
+    <p class="lede">
+      <b>One operating system for the entire warehouse.</b> Stackbox WOS runs inbound, storage,
+      outbound, yard and returns on a single cloud-native platform — orchestrating people,
+      handhelds and automation from one engine instead of a stack of disconnected systems.
+      ML-driven planning, slotting and pick-path optimisation adapt to how your site actually
+      operates, and 300+ configurable parameters mean new flows and new warehouses go live
+      without custom code.
+      <span class="hint">Click any module card to expand its capability list.</span>
+    </p>
+    <div class="statrow">
+      <div class="stat"><div class="n">21</div><div class="l">Menu Groups</div></div>
+      <div class="stat"><div class="n">90+</div><div class="l">Portal Modules</div></div>
+      <div class="stat"><div class="n">38</div><div class="l">Mobile Flows</div></div>
+      <div class="stat"><div class="n">15</div><div class="l">Engine Services</div></div>
+      <div class="stat"><div class="n">410</div><div class="l">L2 Features</div></div><div class="stat"><div class="n">3</div><div class="l">Runtime Layers</div></div>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <div class="layers">
+    <div class="layer">
+      <h3><span class="dot p"></span>Web Portal <span class="tag">apps.stackbox.xyz</span></h3>
+      <p>Supervisory &amp; planning surface — cockpit, order trays, dashboards, master data and configuration. Next.js panel app.</p>
+    </div>
+    <div class="layer">
+      <h3><span class="dot m"></span>Mobile App <span class="tag">mobile-wms</span></h3>
+      <p>On-ground execution — barcode/HU scanning workflows for receiving, picking, putaway, counting, sortation and loading.</p>
+    </div>
+    <div class="layer">
+      <h3><span class="dot e"></span>Engine <span class="tag">falcon-wms · backbone-core</span></h3>
+      <p>Task orchestration, sortation control, device/IoT gateways, vision, and integration services behind both surfaces.</p>
+    </div>
+  </div>
+
+  <div class="legend">
+    <span><span class="b mob" style="margin-right:6px">MOBILE</span> Has a paired <b>mobile execution</b> flow</span>
+    <span><span class="b v2" style="margin-right:6px">AG · V2</span> Modernized <b>AG-Grid / V2</b> rebuild shipped alongside the classic screen</span>
+    <span><span class="cue" style="margin-right:6px">N FEATURES <span class="chev">▾</span></span>Click any card to expand its <b>L2 feature list</b></span>
+  </div>
+
+  <div class="bulkbar" id="bulk">
+    <button type="button" data-act="open">Expand all</button>
+    <button type="button" data-act="close">Collapse all</button>
+  </div>
+
+  <!-- 01 YARD MANAGEMENT -->
+  <section>
+    <div class="sec-head"><span class="sec-num">01</span><h2>Yard Management (YMS)</h2><span class="count">11 modules</span></div>
+    <p class="sec-desc">End-to-end vehicle lifecycle from gate-in to gate-out — appointments, dock assignment, in-yard movement and driver guidance. Ships in both classic and the newer V3 design-system build.</p>
+    <div class="grid">
+      <details class="card"><summary><div class="card-top"><h4>Gate Operations</h4><div class="badges"><span class="b mob">MOBILE</span></div></div><p>Vehicle gate-in / gate-out, document &amp; seal capture, driver &amp; transporter check-in.</p><div class="cardfoot"><span class="cue">8 features <span class="chev">▾</span></span></div></summary><ul class="l2"><li><span class="ft t-extended">EXT</span><span class="fx">Automated gate management</span></li><li><span class="ft t-extended">EXT</span><span class="fx">Configurable gate entry forms per gate</span></li><li><span class="ft t-extended">EXT</span><span class="fx">Driver safety verification — Parivahan vehicle certificate check</span></li><li><span class="ft t-extended">EXT</span><span class="fx">Gate pass generation and printing</span></li><li><span class="ft t-extended">EXT</span><span class="fx">Gate report recording with photo/document capture</span></li><li><span class="ft t-extended">EXT</span><span class="fx">Gate-in and gate-out event logging</span></li><li><span class="ft t-integration">INTG</span><span class="fx">Parivahan integration — driver licence &amp; vehicle RC certificate verification</span></li><li><span class="ft t-extended">EXT</span><span class="fx">Automated gate management</span></li></ul></details>
+      <details class="card"><summary><div class="card-top"><h4>Vehicle Cockpit</h4></div><p>Live control tower of every vehicle in the yard with status, dock and dwell tracking.</p><div class="cardfoot"><span class="cue">7 features <span class="chev">▾</span></span></div></summary><ul class="l2"><li><span class="ft t-extended">EXT</span><span class="fx">Full vehicle status machine: gate-in → parking → docking → loading → gate-out</span></li><li><span class="ft t-extended">EXT</span><span class="fx">Vehicle-to-dock-door relationship tracking</span></li><li><span class="ft t-extended">EXT</span><span class="fx">Complete vehicle event audit trail</span></li><li><span class="ft t-extended">EXT</span><span class="fx">YMS trip records linked to OMS trips</span></li><li><span class="ft t-extended">EXT</span><span class="fx">ASN syncing from inbound receiving operations</span></li><li><span class="ft t-extended">EXT</span><span class="fx">Invoice and order tracking per vehicle visit</span></li><li><span class="ft t-integration">INTG</span><span class="fx">YMS vehicle status changes</span></li></ul></details>
+      <details class="card"><summary><div class="card-top"><h4>Shipment Planning</h4></div><p>Assign shipments and inbound/outbound docks to scheduled vehicles.</p><div class="cardfoot"><span class="cue">3 features <span class="chev">▾</span></span></div></summary><ul class="l2"><li><span class="ft t-extended">EXT</span><span class="fx">Dock door assignment queue</span></li><li><span class="ft t-extended">EXT</span><span class="fx">Vehicle-to-dock-door relationship tracking</span></li><li><span class="ft t-integration">INTG</span><span class="fx">Vehicle master type and attribute sync</span></li></ul></details>
+      <details class="card"><summary><div class="card-top"><h4>Dock Operations</h4></div><p>Dock-level loading / unloading control and progress monitoring.</p><div class="cardfoot"><span class="cue">4 features <span class="chev">▾</span></span></div></summary><ul class="l2"><li><span class="ft t-core">CORE</span><span class="fx">Loading task management per trip and dock door</span></li><li><span class="ft t-core">CORE</span><span class="fx">Loading line tracking per CHU and invoice</span></li><li><span class="ft t-extended">EXT</span><span class="fx">Full vehicle status machine: gate-in → parking → docking → loading → gate-out</span></li><li><span class="ft t-extended">EXT</span><span class="fx">Dock management &amp; scheduling</span></li></ul></details>
+      <details class="card"><summary><div class="card-top"><h4>In-Yard Operations</h4></div><p>Parking-zone assignment and in-yard vehicle movement management.</p><div class="cardfoot"><span class="cue">4 features <span class="chev">▾</span></span></div></summary><ul class="l2"><li><span class="ft t-extended">EXT</span><span class="fx">Parking management</span></li><li><span class="ft t-extended">EXT</span><span class="fx">Automated parking slot allocation on gate-in</span></li><li><span class="ft t-extended">EXT</span><span class="fx">Yard capacity monitoring and alerts</span></li><li><span class="ft t-extended">EXT</span><span class="fx">Parking management</span></li></ul></details>
+      <details class="card"><summary><div class="card-top"><h4>Yard Information Display</h4></div><p>Public driver dashboard / TV display for token calls and dock instructions.</p><div class="cardfoot"><span class="cue">4 features <span class="chev">▾</span></span></div></summary><ul class="l2"><li class="plain"><span class="fx">Live token-call display for waiting drivers (TV / large-format screen)</span></li><li class="plain"><span class="fx">Dock assignment and bay instructions published per vehicle</span></li><li class="plain"><span class="fx">Queue position and expected call-time visibility</span></li><li class="plain"><span class="fx">Pictorial / multi-language display for driver comprehension</span></li></ul></details>
+      <details class="card"><summary><div class="card-top"><h4>Dock Management</h4></div><p>Master configuration of dock doors, capabilities and availability.</p><div class="cardfoot"><span class="cue">4 features <span class="chev">▾</span></span></div></summary><ul class="l2"><li><span class="ft t-extended">EXT</span><span class="fx">Dock management &amp; scheduling</span></li><li><span class="ft t-extended">EXT</span><span class="fx">Dock management &amp; scheduling</span></li><li><span class="ft t-extended">EXT</span><span class="fx">Time-bucketed dock capacity per dock per time window</span></li><li><span class="ft t-analytics">ANLY</span><span class="fx">Dock utilisation benchmarking</span></li></ul></details>
+      <details class="card"><summary><div class="card-top"><h4>Appointment Scheduling</h4></div><p>Slot-based inbound/outbound appointment booking against dock capacity.</p><div class="cardfoot"><span class="cue">3 features <span class="chev">▾</span></span></div></summary><ul class="l2"><li><span class="ft t-extended">EXT</span><span class="fx">Dock appointment creation and management</span></li><li><span class="ft t-extended">EXT</span><span class="fx">Dock availability checking before appointment creation</span></li><li><span class="ft t-integration">INTG</span><span class="fx">YMS dock appointment changes</span></li></ul></details>
+      <details class="card"><summary><div class="card-top"><h4>Prioritization</h4></div><p>Rule profiles that order vehicle processing by priority criteria.</p><div class="cardfoot"><span class="cue">3 features <span class="chev">▾</span></span></div></summary><ul class="l2"><li><span class="ft t-extended">EXT</span><span class="fx">ATP-based vehicle prioritisation (rank by fulfilment urgency)</span></li><li><span class="ft t-extended">EXT</span><span class="fx">Load completion impact on priority scoring</span></li><li><span class="ft t-extended">EXT</span><span class="fx">Inventory-based ranking to minimise truck wait time</span></li></ul></details>
+      <details class="card"><summary><div class="card-top"><h4>Exceptions Approval</h4></div><p>Supervisory approval flow for yard exception / deviation requests.</p><div class="cardfoot"><span class="cue">2 features <span class="chev">▾</span></span></div></summary><ul class="l2"><li><span class="ft t-extended">EXT</span><span class="fx">Approval request for vehicle processing exceptions</span></li><li><span class="ft t-extended">EXT</span><span class="fx">Supervisor approval/rejection with reason recording</span></li></ul></details>
+      <details class="card"><summary><div class="card-top"><h4>Yard Dashboard</h4></div><p>Aggregate yard KPIs — throughput, dwell, dock utilization.</p><div class="cardfoot"><span class="cue">4 features <span class="chev">▾</span></span></div></summary><ul class="l2"><li><span class="ft t-analytics">ANLY</span><span class="fx">Vehicle turnaround time tracking</span></li><li><span class="ft t-analytics">ANLY</span><span class="fx">Dock utilisation benchmarking</span></li><li><span class="ft t-analytics">ANLY</span><span class="fx">On-time performance (OTP) reporting</span></li><li><span class="ft t-analytics">ANLY</span><span class="fx">Vehicle turnaround time &amp; dock utilisation metrics</span></li></ul></details>
+    </div>
+  </section>
+
+  <!-- 02 COCKPIT & CONTROL -->
+  <section>
+    <div class="sec-head"><span class="sec-num">02</span><h2>Cockpit &amp; Control Tower</h2><span class="count">4 modules</span></div>
+    <p class="sec-desc">Cross-warehouse command surfaces — the operational cockpit, order intake tray, live surveillance and the overview home.</p>
+    <div class="grid">
+      <details class="card"><summary><div class="card-top"><h4>Cockpit</h4><div class="badges"><span class="b v2">V2</span></div></div><p>Central operations control tower with work-order &amp; task management across all flows.</p><div class="cardfoot"><span class="cue">11 features <span class="chev">▾</span></span></div></summary><ul class="l2"><li><span class="ft t-analytics">ANLY</span><span class="fx">Real-time cockpit dashboards</span></li><li><span class="ft t-core">CORE</span><span class="fx">Work Order / Task creation</span></li><li><span class="ft t-core">CORE</span><span class="fx">Manual &amp; automated Work Order allocation</span></li><li><span class="ft t-core">CORE</span><span class="fx">Workload balancing across resources</span></li><li><span class="ft t-core">CORE</span><span class="fx">Interleaving of inbound and outbound tasks</span></li><li><span class="ft t-core">CORE</span><span class="fx">Flexible material flow determination</span></li><li><span class="ft t-core">CORE</span><span class="fx">WO parameters: Order Type, UOM, Class, Category, Strategy, Zone, Max Qty</span></li><li><span class="ft t-core">CORE</span><span class="fx">Task dependency enforcement via DAG (Directed Acyclic Graph)</span></li><li><span class="ft t-core">CORE</span><span class="fx">Incompatible concurrent session detection</span></li><li><span class="ft t-analytics">ANLY</span><span class="fx">Cockpit dashboards — real-time performance monitoring</span></li><li><span class="ft t-analytics">ANLY</span><span class="fx">Operational KPI tracking</span></li></ul></details>
+      <details class="card"><summary><div class="card-top"><h4>Order Tray</h4></div><p>Unified intake tray surfacing inbound, outbound and returns orders for action.</p><div class="cardfoot"><span class="cue">4 features <span class="chev">▾</span></span></div></summary><ul class="l2"><li><span class="ft t-core">CORE</span><span class="fx">Purchase / Sales Order management</span></li><li><span class="ft t-integration">INTG</span><span class="fx">OMS — Order Management System</span></li><li><span class="ft t-integration">INTG</span><span class="fx">Trip, invoice, and invoice-line ingestion from OMS</span></li><li><span class="ft t-integration">INTG</span><span class="fx">Order-to-wave assignment</span></li></ul></details>
+      <details class="card"><summary><div class="card-top"><h4>SBX Hawk-i</h4></div><p>Camera surveillance &amp; computer-vision monitoring of dock and floor activity.</p><div class="cardfoot"><span class="cue">5 features <span class="chev">▾</span></span></div></summary><ul class="l2"><li><span class="ft t-automation">AUTO</span><span class="fx">Integrates CCTV with SBX PTL system</span></li><li><span class="ft t-automation">AUTO</span><span class="fx">Links CCTV footage at PTL stations to WMS orders</span></li><li><span class="ft t-automation">AUTO</span><span class="fx">Eliminates shortage claim disputes — verifiable evidence</span></li><li><span class="ft t-automation">AUTO</span><span class="fx">Worker-level accountability per packed order</span></li><li><span class="ft t-automation">AUTO</span><span class="fx">Instant footage access for dispute resolution</span></li></ul></details>
+      <details class="card"><summary><div class="card-top"><h4>Overview Home</h4></div><p>Warehouse landing dashboard with headline operational metrics.</p><div class="cardfoot"><span class="cue">4 features <span class="chev">▾</span></span></div></summary><ul class="l2"><li class="plain"><span class="fx">Warehouse landing page with headline inbound, outbound and inventory metrics</span></li><li class="plain"><span class="fx">Shift-level throughput and open-task summary tiles</span></li><li class="plain"><span class="fx">Quick-launch navigation into active operational modules</span></li><li class="plain"><span class="fx">Per-warehouse switcher honouring user permission scope</span></li></ul></details>
+    </div>
+  </section>
+
+  <!-- 03 INBOUND -->
+  <section>
+    <div class="sec-head"><span class="sec-num">03</span><h2>Inbound</h2><span class="count">8 modules</span></div>
+    <p class="sec-desc">Goods-receipt to storage: order tray, receiving, quality, serialization, palletization and putaway — each with a classic and modernized AG build, and paired mobile scanning flows.</p>
+    <div class="grid">
+      <details class="card"><summary><div class="card-top"><h4>Inbound Order Tray</h4><div class="badges"><span class="b v2">AG</span></div></div><p>Inbound order &amp; ASN queue with inventory summary drill-down.</p><div class="cardfoot"><span class="cue">5 features <span class="chev">▾</span></span></div></summary><ul class="l2"><li><span class="ft t-core">CORE</span><span class="fx">Against ASN with pack information</span></li><li><span class="ft t-core">CORE</span><span class="fx">Line-item level tracking of expected vs. received quantities</span></li><li><span class="ft t-core">CORE</span><span class="fx">Without pack information</span></li><li><span class="ft t-core">CORE</span><span class="fx">Pre-GRN — inventory visibility before physical GRN</span></li><li><span class="ft t-extended">EXT</span><span class="fx">ASN syncing from inbound receiving operations</span></li></ul></details>
+      <details class="card"><summary><div class="card-top"><h4>Production Line Board</h4></div><p>Manufacturing / production line inbound board for in-house produced goods.</p><div class="cardfoot"><span class="cue">4 features <span class="chev">▾</span></span></div></summary><ul class="l2"><li class="plain"><span class="fx">Production line inbound board for in-house manufactured goods</span></li><li class="plain"><span class="fx">Line-wise output declaration against production orders</span></li><li class="plain"><span class="fx">Auto-GRN and auto-HU creation from declared line output</span></li><li class="plain"><span class="fx">Shop-floor to finished-goods store handover tracking</span></li></ul></details>
+      <details class="card"><summary><div class="card-top"><h4>Receiving</h4><div class="badges"><span class="b mob">MOBILE</span><span class="b v2">AG</span></div></div><p>Gate-to-GRN receiving against POs/ASNs with quantity &amp; HU capture.</p><div class="cardfoot"><span class="cue">10 features <span class="chev">▾</span></span></div></summary><ul class="l2"><li><span class="ft t-core">CORE</span><span class="fx">Against ASN with pack information</span></li><li><span class="ft t-core">CORE</span><span class="fx">Line-item level tracking of expected vs. received quantities</span></li><li><span class="ft t-core">CORE</span><span class="fx">Automatic GRN generation on receipt completion</span></li><li><span class="ft t-integration">INTG</span><span class="fx">GRN webhook to notify ERP and OMS in real time</span></li><li><span class="ft t-core">CORE</span><span class="fx">Without pack information</span></li><li><span class="ft t-core">CORE</span><span class="fx">Pallet-wise / Case-wise / Rainbow pallets</span></li><li><span class="ft t-core">CORE</span><span class="fx">Pallet scan / Case scan</span></li><li><span class="ft t-core">CORE</span><span class="fx">Pre-GRN — inventory visibility before physical GRN</span></li><li><span class="ft t-core">CORE</span><span class="fx">Barcode / QR Code scanner-based counting</span></li><li><span class="ft t-core">CORE</span><span class="fx">Manual counting support</span></li></ul></details>
+      <details class="card"><summary><div class="card-top"><h4>Receiving (Serialized)</h4><div class="badges"><span class="b mob">MOBILE</span></div></div><p>Serial-number-driven receiving via the handover flow for tracked SKUs.</p><div class="cardfoot"><span class="cue">3 features <span class="chev">▾</span></span></div></summary><ul class="l2"><li><span class="ft t-core">CORE</span><span class="fx">High-value item serialisation at inbound</span></li><li><span class="ft t-core">CORE</span><span class="fx">Unique code (UNQ) allocation and tracking per item</span></li><li><span class="ft t-core">CORE</span><span class="fx">Serial number lookup and audit trail</span></li></ul></details>
+      <details class="card"><summary><div class="card-top"><h4>QC</h4><div class="badges"><span class="b mob">MOBILE</span><span class="b v2">AG</span></div></div><p>Inbound quality inspection — accept / reject / hold with reason capture.</p><div class="cardfoot"><span class="cue">4 features <span class="chev">▾</span></span></div></summary><ul class="l2"><li><span class="ft t-core">CORE</span><span class="fx">Mandatory QC configurable per SKU, supplier, or shipment type</span></li><li><span class="ft t-core">CORE</span><span class="fx">QC pass/fail recording at HU level</span></li><li><span class="ft t-core">CORE</span><span class="fx">Exception handling for partial QC approvals</span></li><li><span class="ft t-core">CORE</span><span class="fx">Outbound QC verification before goods leave facility</span></li></ul></details>
+      <details class="card"><summary><div class="card-top"><h4>Serialization</h4><div class="badges"><span class="b mob">MOBILE</span><span class="b v2">AG</span></div></div><p>Assign / verify serial numbers &amp; unique identifiers on received stock.</p><div class="cardfoot"><span class="cue">3 features <span class="chev">▾</span></span></div></summary><ul class="l2"><li><span class="ft t-core">CORE</span><span class="fx">High-value item serialisation at inbound</span></li><li><span class="ft t-core">CORE</span><span class="fx">Unique code (UNQ) allocation and tracking per item</span></li><li><span class="ft t-core">CORE</span><span class="fx">Serial number lookup and audit trail</span></li></ul></details>
+      <details class="card"><summary><div class="card-top"><h4>Palletization</h4><div class="badges"><span class="b mob">MOBILE</span><span class="b v2">AG</span></div></div><p>Build handling units / pallets from received cases before putaway.</p><div class="cardfoot"><span class="cue">4 features <span class="chev">▾</span></span></div></summary><ul class="l2"><li><span class="ft t-core">CORE</span><span class="fx">Palletisation configurations per SKU or shipment type</span></li><li><span class="ft t-core">CORE</span><span class="fx">Pre-palletisation workflows — build pallets before putaway</span></li><li><span class="ft t-core">CORE</span><span class="fx">Mixed-SKU and single-SKU pallet support</span></li><li><span class="ft t-core">CORE</span><span class="fx">Automatic HU creation and labelling</span></li></ul></details>
+      <details class="card"><summary><div class="card-top"><h4>Putaway</h4><div class="badges"><span class="b mob">MOBILE</span><span class="b v2">AG</span></div></div><p>System-directed storage of HUs into bins with location confirmation.</p><div class="cardfoot"><span class="cue">15 features <span class="chev">▾</span></span></div></summary><ul class="l2"><li><span class="ft t-core">CORE</span><span class="fx">100% system-guided putaway</span></li><li><span class="ft t-core">CORE</span><span class="fx">Intelligent putaway slotting — zone, bin capacity, SKU affinity, distance</span></li><li><span class="ft t-core">CORE</span><span class="fx">Fixed-SKU bin assignments for high-velocity SKUs</span></li><li><span class="ft t-core">CORE</span><span class="fx">Pallet best-fit bin selection (matches pallet dimensions to bin space)</span></li><li><span class="ft t-core">CORE</span><span class="fx">Configurable putaway modes per warehouse (zone-first, fixed, dynamic)</span></li><li><span class="ft t-core">CORE</span><span class="fx">Real-time bin search at task execution time</span></li><li><span class="ft t-core">CORE</span><span class="fx">To full pallet &amp; bulk storage</span></li><li><span class="ft t-core">CORE</span><span class="fx">Single-deep rack putaway</span></li><li><span class="ft t-core">CORE</span><span class="fx">Multi-deep rack putaway</span></li><li><span class="ft t-core">CORE</span><span class="fx">Fixed bin storage</span></li><li><span class="ft t-core">CORE</span><span class="fx">Mixed storage</span></li><li><span class="ft t-core">CORE</span><span class="fx">Direct to cross-docking staging area</span></li><li><span class="ft t-core">CORE</span><span class="fx">Overflow search strategy across storage areas</span></li><li><span class="ft t-core">CORE</span><span class="fx">Partial putaway support</span></li><li><span class="ft t-core">CORE</span><span class="fx">Damage handling during putaway</span></li></ul></details>
+    </div>
+  </section>
+
+  <!-- 04 OUTBOUND -->
+  <section>
+    <div class="sec-head"><span class="sec-num">04</span><h2>Outbound</h2><span class="count">9 modules</span></div>
+    <p class="sec-desc">Wave planning through to loading — picking, multi-mode sortation, work stations, HU tracking and dispatch dashboards.</p>
+    <div class="grid">
+      <details class="card"><summary><div class="card-top"><h4>Planning Agent</h4></div><p>Wave-profile engine that batches and releases outbound orders into pick waves.</p><div class="cardfoot"><span class="cue">8 features <span class="chev">▾</span></span></div></summary><ul class="l2"><li><span class="ft t-core">CORE</span><span class="fx">Wave-based picking — group pick tasks by trip, zone, SKU velocity, custom criteria</span></li><li><span class="ft t-core">CORE</span><span class="fx">Picking task creation by Zone / Area / Aisle / Order type</span></li><li><span class="ft t-core">CORE</span><span class="fx">Outbound pick slotting — dynamically assign optimal bin at wave creation</span></li><li><span class="ft t-core">CORE</span><span class="fx">Bin-search slotting for live bin assignment during task execution</span></li><li><span class="ft t-core">CORE</span><span class="fx">Multi-trip combined picks — consolidate items for multiple trips</span></li><li><span class="ft t-core">CORE</span><span class="fx">Dynamic picking strategy override</span></li><li><span class="ft t-core">CORE</span><span class="fx">WORM pick-drop workflow for high-accuracy picking</span></li><li><span class="ft t-integration">INTG</span><span class="fx">Order-to-wave assignment</span></li></ul></details>
+      <details class="card"><summary><div class="card-top"><h4>Outbound Order Tray</h4><div class="badges"><span class="b v2">AG</span></div></div><p>Outbound order queue, allocation status and release control.</p><div class="cardfoot"><span class="cue">7 features <span class="chev">▾</span></span></div></summary><ul class="l2"><li><span class="ft t-core">CORE</span><span class="fx">Pick by order, Ship by order</span></li><li><span class="ft t-core">CORE</span><span class="fx">Pick by truck/shipment, Ship by order (post-sort)</span></li><li><span class="ft t-core">CORE</span><span class="fx">Pick by Wave, Ship by order (post-sort)</span></li><li><span class="ft t-core">CORE</span><span class="fx">Pick by multi-order, Ship by order (post-sort)</span></li><li><span class="ft t-core">CORE</span><span class="fx">Pick by truck, Ship by truck</span></li><li><span class="ft t-core">CORE</span><span class="fx">Pick by Wave, Ship by truck (post-sort)</span></li><li><span class="ft t-integration">INTG</span><span class="fx">Trip, invoice, and invoice-line ingestion from OMS</span></li></ul></details>
+      <details class="card"><summary><div class="card-top"><h4>Work Station</h4></div><p>Zone-based packing / consolidation work-station management.</p><div class="cardfoot"><span class="cue">7 features <span class="chev">▾</span></span></div></summary><ul class="l2"><li><span class="ft t-core">CORE</span><span class="fx">Outbound segregation of mixed-SKU shipments into containers</span></li><li><span class="ft t-core">CORE</span><span class="fx">Segregation groups and container assignment</span></li><li><span class="ft t-automation">AUTO</span><span class="fx">SBL/PTL integration at segregation light stations</span></li><li><span class="ft t-core">CORE</span><span class="fx">Container closing and shipment handover</span></li><li><span class="ft t-core">CORE</span><span class="fx">Pack at last-mile vehicle or order level in hub</span></li><li><span class="ft t-core">CORE</span><span class="fx">ZIB (Zone-in-Box) operations support</span></li><li><span class="ft t-automation">AUTO</span><span class="fx">Station slot allocation per SKU and CHU assignment</span></li></ul></details>
+      <details class="card"><summary><div class="card-top"><h4>HU Tray</h4></div><p>Live tracking tray of handling units through the outbound pipeline.</p><div class="cardfoot"><span class="cue">7 features <span class="chev">▾</span></span></div></summary><ul class="l2"><li><span class="ft t-core">CORE</span><span class="fx">Full HU lifecycle: creation → activation → movement → deactivation</span></li><li><span class="ft t-core">CORE</span><span class="fx">Parent/child HU containment (pallet → carton → item)</span></li><li><span class="ft t-core">CORE</span><span class="fx">HU code generation with configurable strategies</span></li><li><span class="ft t-core">CORE</span><span class="fx">HU locking/unlocking with auto-unlock on task completion</span></li><li><span class="ft t-core">CORE</span><span class="fx">HU mapping history and audit trail</span></li><li><span class="ft t-core">CORE</span><span class="fx">Real-time stock location lookup</span></li><li><span class="ft t-core">CORE</span><span class="fx">Handling Unit (HU) information &amp; tracking</span></li></ul></details>
+      <details class="card"><summary><div class="card-top"><h4>Picking</h4><div class="badges"><span class="b mob">MOBILE</span></div></div><p>System-directed picking — cluster, batch and PTL/GTL light-directed modes.</p><div class="cardfoot"><span class="cue">15 features <span class="chev">▾</span></span></div></summary><ul class="l2"><li><span class="ft t-core">CORE</span><span class="fx">Partial / Full Pallet, Cases, Eaches</span></li><li><span class="ft t-core">CORE</span><span class="fx">Pick by Handheld (RF)</span></li><li><span class="ft t-automation">AUTO</span><span class="fx">Pick by Light (PTL)</span></li><li><span class="ft t-automation">AUTO</span><span class="fx">Sort by Light (SBL)</span></li><li><span class="ft t-core">CORE</span><span class="fx">Pick by Voice</span></li><li><span class="ft t-core">CORE</span><span class="fx">Paper-based picking</span></li><li><span class="ft t-core">CORE</span><span class="fx">SKU swapping</span></li><li><span class="ft t-core">CORE</span><span class="fx">Multi-stage picking</span></li><li><span class="ft t-core">CORE</span><span class="fx">Shortest-pick-path optimisation (TSP-based route calculation)</span></li><li><span class="ft t-core">CORE</span><span class="fx">Nearest-neighbour algorithm (fastest, large warehouses)</span></li><li><span class="ft t-core">CORE</span><span class="fx">Lookahead solver — 3-step beam search (balanced speed/quality)</span></li><li><span class="ft t-core">CORE</span><span class="fx">GRASP solver — multi-iteration, highest quality for complex routes</span></li><li><span class="ft t-core">CORE</span><span class="fx">Aisle-aware distance calculations with cross-aisle penalty</span></li><li><span class="ft t-core">CORE</span><span class="fx">Pick-before-drop precedence and LIFO/FIFO drop ordering</span></li><li><span class="ft t-core">CORE</span><span class="fx">Optimal pick-path optimisation (ML)</span></li></ul></details>
+      <details class="card"><summary><div class="card-top"><h4>Sorting</h4><div class="badges"><span class="b mob">MOBILE</span></div></div><p>Sort picked stock to orders / routes across sortation strategies.</p><div class="cardfoot"><span class="cue">11 features <span class="chev">▾</span></span></div></summary><ul class="l2"><li><span class="ft t-automation">AUTO</span><span class="fx">Light-guided sortation — scan item, destination slot illuminates</span></li><li><span class="ft t-automation">AUTO</span><span class="fx">CHU assignment per light station</span></li><li><span class="ft t-automation">AUTO</span><span class="fx">Conveyor integration for induction and routing</span></li><li><span class="ft t-automation">AUTO</span><span class="fx">Offline mode support for HHT devices (no conveyor dependency)</span></li><li><span class="ft t-automation">AUTO</span><span class="fx">Delta and leftover HU detection and routing</span></li><li><span class="ft t-automation">AUTO</span><span class="fx">Bin-to-CHU mapping</span></li><li><span class="ft t-automation">AUTO</span><span class="fx">Light-guided trip grouping for multi-stop outbound loads</span></li><li><span class="ft t-automation">AUTO</span><span class="fx">Demand management per trip during GTL session</span></li><li><span class="ft t-automation">AUTO</span><span class="fx">CHU palletisation and replenishment trigger logic</span></li><li><span class="ft t-automation">AUTO</span><span class="fx">Conveyor integration</span></li><li><span class="ft t-analytics">ANLY</span><span class="fx">Per-invoice sortation status (PTL/GTL tracking)</span></li></ul></details>
+      <details class="card"><summary><div class="card-top"><h4>Vehicle Sorting</h4><div class="badges"><span class="b mob">MOBILE</span></div></div><p>Sort consolidated stock to outbound vehicles / trip lanes.</p><div class="cardfoot"><span class="cue">2 features <span class="chev">▾</span></span></div></summary><ul class="l2"><li><span class="ft t-core">CORE</span><span class="fx">Large-scale order sorting by vehicle or delivery destination</span></li><li><span class="ft t-core">CORE</span><span class="fx">Vehicle sorting session and demand management</span></li></ul></details>
+      <details class="card"><summary><div class="card-top"><h4>Loading</h4><div class="badges"><span class="b mob">MOBILE</span></div></div><p>Vehicle loading with HU-level load confirmation and manifest build.</p><div class="cardfoot"><span class="cue">8 features <span class="chev">▾</span></span></div></summary><ul class="l2"><li><span class="ft t-core">CORE</span><span class="fx">Order-level QA before loading</span></li><li><span class="ft t-core">CORE</span><span class="fx">Loading task management per trip and dock door</span></li><li><span class="ft t-core">CORE</span><span class="fx">Post-sort automation — auto-create load tasks when sortation complete</span></li><li><span class="ft t-core">CORE</span><span class="fx">Loading line tracking per CHU and invoice</span></li><li><span class="ft t-core">CORE</span><span class="fx">Customer delivery sequence maintained for loading</span></li><li><span class="ft t-core">CORE</span><span class="fx">Visual guide for loading vehicles per delivery sequence</span></li><li><span class="ft t-integration">INTG</span><span class="fx">GIN (Goods Issue Note) generation + webhook to ERP/OMS</span></li><li><span class="ft t-core">CORE</span><span class="fx">Post Goods Issue</span></li></ul></details>
+      <details class="card"><summary><div class="card-top"><h4>Loading Dashboard</h4><div class="badges"><span class="b v2">AG</span></div></div><p>Real-time loading progress &amp; dock dispatch monitoring.</p><div class="cardfoot"><span class="cue">4 features <span class="chev">▾</span></span></div></summary><ul class="l2"><li><span class="ft t-analytics">ANLY</span><span class="fx">Session summary: picking, sorting, packing, loading progress</span></li><li><span class="ft t-analytics">ANLY</span><span class="fx">Session completion tracking</span></li><li><span class="ft t-core">CORE</span><span class="fx">Visual guide for loading vehicles per delivery sequence</span></li><li><span class="ft t-integration">INTG</span><span class="fx">GIN created/updated — outbound despatch completion</span></li></ul></details>
+    </div>
+  </section>
+
+  <!-- 05 INVENTORY -->
+  <section>
+    <div class="sec-head"><span class="sec-num">05</span><h2>Inventory &amp; Counting</h2><span class="count">9 modules</span></div>
+    <p class="sec-desc">Inventory visibility and record-accuracy — live stock displays, HU inspection, cycle counting (IRA), planned counts, consolidation and exception handling.</p>
+    <div class="grid">
+      <details class="card"><summary><div class="card-top"><h4>Inventory Display</h4></div><p>Live stock-on-hand view by SKU, bin, batch and status.</p><div class="cardfoot"><span class="cue">11 features <span class="chev">▾</span></span></div></summary><ul class="l2"><li><span class="ft t-core">CORE</span><span class="fx">FIFO — First In, First Out (default)</span></li><li><span class="ft t-core">CORE</span><span class="fx">FMFO — First Manufactured / First Out</span></li><li><span class="ft t-core">CORE</span><span class="fx">FEFO — First Expiry, First Out</span></li><li><span class="ft t-core">CORE</span><span class="fx">Inventory tracked at quant level — SKU + batch + HU + location</span></li><li><span class="ft t-core">CORE</span><span class="fx">Full HU-to-bin-to-zone-to-area hierarchy</span></li><li><span class="ft t-core">CORE</span><span class="fx">Real-time inventory updates on every task completion</span></li><li><span class="ft t-core">CORE</span><span class="fx">Inventory locking per quant to prevent conflicting operations</span></li><li><span class="ft t-core">CORE</span><span class="fx">Locked / Free status</span></li><li><span class="ft t-core">CORE</span><span class="fx">Availability: Reserved, Available, Pre-GR, Post-GI, In Yard, In Transit</span></li><li><span class="ft t-core">CORE</span><span class="fx">Real-time inventory visibility</span></li><li><span class="ft t-core">CORE</span><span class="fx">Real-time stock location lookup</span></li></ul></details>
+      <details class="card"><summary><div class="card-top"><h4>Inventory Dashboard</h4><div class="badges"><span class="b v2">V2</span></div></div><p>Aggregated inventory analytics and health KPIs.</p><div class="cardfoot"><span class="cue">4 features <span class="chev">▾</span></span></div></summary><ul class="l2"><li><span class="ft t-analytics">ANLY</span><span class="fx">Real-time denormalised inventory snapshots per HU</span></li><li><span class="ft t-analytics">ANLY</span><span class="fx">SKU, batch, location, zone, area metadata in a single view</span></li><li><span class="ft t-analytics">ANLY</span><span class="fx">Inventory rollup by any dimension</span></li><li><span class="ft t-analytics">ANLY</span><span class="fx">Fill rate &amp; inventory visibility reporting</span></li></ul></details>
+      <details class="card"><summary><div class="card-top"><h4>Inventory Info (HU)</h4><div class="badges"><span class="b mob">MOBILE</span></div></div><p>Drill into a single handling unit's contents, history and location.</p><div class="cardfoot"><span class="cue">7 features <span class="chev">▾</span></span></div></summary><ul class="l2"><li><span class="ft t-core">CORE</span><span class="fx">Full HU lifecycle: creation → activation → movement → deactivation</span></li><li><span class="ft t-core">CORE</span><span class="fx">Parent/child HU containment (pallet → carton → item)</span></li><li><span class="ft t-core">CORE</span><span class="fx">HU code generation with configurable strategies</span></li><li><span class="ft t-core">CORE</span><span class="fx">HU locking/unlocking with auto-unlock on task completion</span></li><li><span class="ft t-core">CORE</span><span class="fx">HU mapping history and audit trail</span></li><li><span class="ft t-core">CORE</span><span class="fx">HU-level IRA — verify contents of a specific handling unit</span></li><li><span class="ft t-core">CORE</span><span class="fx">Handling Unit (HU) information &amp; tracking</span></li></ul></details>
+      <details class="card"><summary><div class="card-top"><h4>Inventory Count (IRA)</h4><div class="badges"><span class="b mob">MOBILE</span></div></div><p>Cycle counting / inventory record accuracy with blind &amp; bin-level counts.</p><div class="cardfoot"><span class="cue">5 features <span class="chev">▾</span></span></div></summary><ul class="l2"><li><span class="ft t-core">CORE</span><span class="fx">Bin-level IRA — count inventory in a bin and reconcile discrepancies</span></li><li><span class="ft t-core">CORE</span><span class="fx">HU-level IRA — verify contents of a specific handling unit</span></li><li><span class="ft t-core">CORE</span><span class="fx">IRA approval workflow with supervisor sign-off</span></li><li><span class="ft t-core">CORE</span><span class="fx">Automatic re-slotting after IRA adjustments</span></li><li><span class="ft t-core">CORE</span><span class="fx">Exception recording and discrepancy audit trail</span></li></ul></details>
+      <details class="card"><summary><div class="card-top"><h4>Planned Inventory Count</h4><div class="badges"><span class="b mob">MOBILE</span></div></div><p>Scheduled count programs driven by count profiles and calendars.</p><div class="cardfoot"><span class="cue">4 features <span class="chev">▾</span></span></div></summary><ul class="l2"><li><span class="ft t-core">CORE</span><span class="fx">Wall-to-Wall inventory count</span></li><li><span class="ft t-core">CORE</span><span class="fx">Cycle count plan with bin selection rules</span></li><li><span class="ft t-core">CORE</span><span class="fx">Scheduled cycle counts without disrupting live operations</span></li><li><span class="ft t-core">CORE</span><span class="fx">Intelligent cycle count with auto-conflict resolution</span></li></ul></details>
+      <details class="card"><summary><div class="card-top"><h4>Inventory Consolidation</h4><div class="badges"><span class="b v2">AG</span></div></div><p>Merge partial HUs / bins to recover storage density.</p><div class="cardfoot"><span class="cue">1 feature <span class="chev">▾</span></span></div></summary><ul class="l2"><li><span class="ft t-core">CORE</span><span class="fx">Bin consolidation — move inventory from partial bins to improve utilisation</span></li></ul></details>
+      <details class="card"><summary><div class="card-top"><h4>Inventory Exceptions</h4></div><p>Surface &amp; resolve mismatches, blocked stock and count deviations.</p><div class="cardfoot"><span class="cue">6 features <span class="chev">▾</span></span></div></summary><ul class="l2"><li><span class="ft t-core">CORE</span><span class="fx">Good (Unrestricted)</span></li><li><span class="ft t-core">CORE</span><span class="fx">Quality Inspection (QI)</span></li><li><span class="ft t-core">CORE</span><span class="fx">Damaged (Blocked)</span></li><li><span class="ft t-core">CORE</span><span class="fx">Expired (Blocked)</span></li><li><span class="ft t-core">CORE</span><span class="fx">Bin freeze status: Blocked / Active / Inactive</span></li><li><span class="ft t-core">CORE</span><span class="fx">Exception recording and discrepancy audit trail</span></li></ul></details>
+      <details class="card"><summary><div class="card-top"><h4>Count Profile Master</h4></div><p>Configure count strategies, frequency and scope templates.</p><div class="cardfoot"><span class="cue">3 features <span class="chev">▾</span></span></div></summary><ul class="l2"><li><span class="ft t-core">CORE</span><span class="fx">Cycle count plan with bin selection rules</span></li><li><span class="ft t-core">CORE</span><span class="fx">Scheduled cycle counts without disrupting live operations</span></li><li><span class="ft t-core">CORE</span><span class="fx">Intelligent cycle count with auto-conflict resolution</span></li></ul></details>
+      <details class="card"><summary><div class="card-top"><h4>Quantity Reconciliation</h4><div class="badges"><span class="b mob">MOBILE</span></div></div><p>Mobile quant-recon flow to reconcile counted vs system quantities.</p><div class="cardfoot"><span class="cue">3 features <span class="chev">▾</span></span></div></summary><ul class="l2"><li><span class="ft t-core">CORE</span><span class="fx">QUANT_RECON task execution before sortation</span></li><li><span class="ft t-core">CORE</span><span class="fx">Sub-workflows: QUANT_RECON_SEGREGATION, QUANT_RECON_PALLETISATION</span></li><li><span class="ft t-core">CORE</span><span class="fx">Source inventory locking for concurrent-safe operations</span></li></ul></details>
+    </div>
+  </section>
+
+  <!-- 06 REPLENISHMENT -->
+  <section>
+    <div class="sec-head"><span class="sec-num">06</span><h2>Replenishment</h2><span class="count">4 modules</span></div>
+    <p class="sec-desc">Keep pick faces stocked — demand-driven, threshold-advanced, fully automated and reverse (pick-face to reserve) replenishment strategies.</p>
+    <div class="grid">
+      <details class="card"><summary><div class="card-top"><h4>Demand Replenishment</h4></div><p>Replenish pick locations from reserve based on order demand.</p><div class="cardfoot"><span class="cue">4 features <span class="chev">▾</span></span></div></summary><ul class="l2"><li><span class="ft t-core">CORE</span><span class="fx">Demand-based replenishment (Multi-Wave)</span></li><li><span class="ft t-core">CORE</span><span class="fx">Demand-based replenishment (Wave level)</span></li><li><span class="ft t-core">CORE</span><span class="fx">Demand-based replenishment (Multi-Wave)</span></li><li><span class="ft t-core">CORE</span><span class="fx">Demand-based replenishment (Wave level)</span></li></ul></details>
+      <details class="card"><summary><div class="card-top"><h4>Advanced Replenishment</h4></div><p>Min/max &amp; threshold-triggered replenishment task generation.</p><div class="cardfoot"><span class="cue">2 features <span class="chev">▾</span></span></div></summary><ul class="l2"><li><span class="ft t-core">CORE</span><span class="fx">Advance replenishment sessions — proactive pre-pick demand move</span></li><li><span class="ft t-core">CORE</span><span class="fx">SKU-to-capacity matching for replenishment allocation</span></li></ul></details>
+      <details class="card"><summary><div class="card-top"><h4>Automated Replenishment</h4></div><p>System-scheduled automatic replenishment with no manual trigger.</p><div class="cardfoot"><span class="cue">2 features <span class="chev">▾</span></span></div></summary><ul class="l2"><li><span class="ft t-core">CORE</span><span class="fx">Automatic replenishment (rule-based triggers)</span></li><li><span class="ft t-core">CORE</span><span class="fx">Automatic replenishment</span></li></ul></details>
+      <details class="card"><summary><div class="card-top"><h4>Reverse Replenishment</h4></div><p>Move surplus stock from pick faces back into reserve storage.</p><div class="cardfoot"><span class="cue">1 feature <span class="chev">▾</span></span></div></summary><ul class="l2"><li><span class="ft t-core">CORE</span><span class="fx">Reverse replenishment — return excess stock from pick zones to reserve</span></li></ul></details>
+    </div>
+  </section>
+
+  <!-- 07 INTERNAL OPERATIONS -->
+  <section>
+    <div class="sec-head"><span class="sec-num">07</span><h2>Internal Operations &amp; Movements</h2><span class="count">8 modules</span></div>
+    <p class="sec-desc">In-warehouse stock movement and correction — the internal-movement cockpit, HU moves, expiry-driven relocation, cross-SLOC transfers, discrepancy clearance and returns induction.</p>
+    <div class="grid">
+      <details class="card"><summary><div class="card-top"><h4>IM Cockpit</h4></div><p>Control tower for internal / manual movement tasks and their status.</p><div class="cardfoot"><span class="cue">4 features <span class="chev">▾</span></span></div></summary><ul class="l2"><li><span class="ft t-core">CORE</span><span class="fx">Manual movement demand creation with worker task assignment</span></li><li><span class="ft t-core">CORE</span><span class="fx">Work Order / Task creation</span></li><li><span class="ft t-core">CORE</span><span class="fx">Manual &amp; automated Work Order allocation</span></li><li><span class="ft t-core">CORE</span><span class="fx">Workload balancing across resources</span></li></ul></details>
+      <details class="card"><summary><div class="card-top"><h4>HU Movement Upload</h4><div class="badges"><span class="b mob">MOBILE</span></div></div><p>Bulk-upload &amp; scan-driven handling-unit relocation.</p><div class="cardfoot"><span class="cue">4 features <span class="chev">▾</span></span></div></summary><ul class="l2"><li><span class="ft t-core">CORE</span><span class="fx">Internal transfer: HU to HU</span></li><li><span class="ft t-core">CORE</span><span class="fx">Full HU lifecycle: creation → activation → movement → deactivation</span></li><li><span class="ft t-core">CORE</span><span class="fx">HU code generation with configurable strategies</span></li><li><span class="ft t-core">CORE</span><span class="fx">HU locking/unlocking with auto-unlock on task completion</span></li></ul></details>
+      <details class="card"><summary><div class="card-top"><h4>Movement from WMS</h4><div class="badges"><span class="b v2">AG</span></div></div><p>Ad-hoc internal movement tray initiated from the portal.</p><div class="cardfoot"><span class="cue">5 features <span class="chev">▾</span></span></div></summary><ul class="l2"><li><span class="ft t-core">CORE</span><span class="fx">Internal transfer: Bin to Bin</span></li><li><span class="ft t-core">CORE</span><span class="fx">Internal transfer: HU to HU</span></li><li><span class="ft t-core">CORE</span><span class="fx">Internal transfer: Batch to Batch</span></li><li><span class="ft t-core">CORE</span><span class="fx">Quality status change</span></li><li><span class="ft t-core">CORE</span><span class="fx">Manual movement demand creation with worker task assignment</span></li></ul></details>
+      <details class="card"><summary><div class="card-top"><h4>Expiry Movements</h4><div class="badges"><span class="b v2">AG</span></div></div><p>Relocate near-expiry / expired stock to quarantine or disposition bins.</p><div class="cardfoot"><span class="cue">3 features <span class="chev">▾</span></span></div></summary><ul class="l2"><li><span class="ft t-core">CORE</span><span class="fx">FEFO — First Expiry, First Out</span></li><li><span class="ft t-core">CORE</span><span class="fx">Expired (Blocked)</span></li><li><span class="ft t-core">CORE</span><span class="fx">ILT (Inventory Location Transfer) — rule-based automatic relocation</span></li></ul></details>
+      <details class="card"><summary><div class="card-top"><h4>Movement from Other SLOCs</h4></div><p>Inventory addition / transfer in from other storage locations.</p><div class="cardfoot"><span class="cue">4 features <span class="chev">▾</span></span></div></summary><ul class="l2"><li><span class="ft t-core">CORE</span><span class="fx">SOA (Stock on Arrival) movements for cross-dock scenarios</span></li><li><span class="ft t-integration">INTG</span><span class="fx">Real-time ERP inventory snapshot storage</span></li><li><span class="ft t-integration">INTG</span><span class="fx">Per-warehouse ERP inventory configuration</span></li><li><span class="ft t-integration">INTG</span><span class="fx">Automatic sync triggers and webhook notifications on completion</span></li></ul></details>
+      <details class="card"><summary><div class="card-top"><h4>Discrepancy Clearance</h4><div class="badges"><span class="b v2">AG</span></div></div><p>Investigate and clear stock discrepancies with audit trail.</p><div class="cardfoot"><span class="cue">3 features <span class="chev">▾</span></span></div></summary><ul class="l2"><li><span class="ft t-core">CORE</span><span class="fx">Reason codes for inventory adjustments and movement transactions</span></li><li><span class="ft t-core">CORE</span><span class="fx">Exception recording and discrepancy audit trail</span></li><li><span class="ft t-core">CORE</span><span class="fx">Quality status change</span></li></ul></details>
+      <details class="card"><summary><div class="card-top"><h4>Returns Induction</h4><div class="badges"><span class="b mob">MOBILE</span><span class="b v2">AG</span></div></div><p>Induct returned units back into inventory with grading &amp; disposition.</p><div class="cardfoot"><span class="cue">6 features <span class="chev">▾</span></span></div></summary><ul class="l2"><li><span class="ft t-core">CORE</span><span class="fx">Classical returns receiving and induction</span></li><li><span class="ft t-core">CORE</span><span class="fx">Returns order creation with expected vs. confirmed tracking</span></li><li><span class="ft t-core">CORE</span><span class="fx">Returns putaway with configurable destination zones</span></li><li><span class="ft t-integration">INTG</span><span class="fx">RRN (Returns Reconciliation Note) generation + webhook</span></li><li><span class="ft t-core">CORE</span><span class="fx">Multiple returns variants: direct, 3PL, client returns</span></li><li><span class="ft t-core">CORE</span><span class="fx">Return mixing &amp; processing</span></li></ul></details>
+      <details class="card"><summary><div class="card-top"><h4>Count Discrepancy Clearance</h4><div class="badges"><span class="b v2">AG</span></div></div><p>CC-in / CC-out clearance of IRA count discrepancies.</p><div class="cardfoot"><span class="cue">3 features <span class="chev">▾</span></span></div></summary><ul class="l2"><li><span class="ft t-core">CORE</span><span class="fx">IRA approval workflow with supervisor sign-off</span></li><li><span class="ft t-core">CORE</span><span class="fx">Automatic re-slotting after IRA adjustments</span></li><li><span class="ft t-core">CORE</span><span class="fx">Exception recording and discrepancy audit trail</span></li></ul></details>
+    </div>
+  </section>
+
+  <!-- 08 RETURNS -->
+  <section>
+    <div class="sec-head"><span class="sec-num">08</span><h2>Returns &amp; RTO</h2><span class="count">6 modules</span></div>
+    <p class="sec-desc">Reverse logistics — returns order tray, receiving, putaway, shortage handling, reconciliation, and return-to-origin dispatch.</p>
+    <div class="grid">
+      <details class="card"><summary><div class="card-top"><h4>Returns Order Tray</h4><div class="badges"><span class="b v2">AG</span></div></div><p>Queue of return orders / RVPs awaiting processing.</p><div class="cardfoot"><span class="cue">2 features <span class="chev">▾</span></span></div></summary><ul class="l2"><li><span class="ft t-core">CORE</span><span class="fx">Returns order creation with expected vs. confirmed tracking</span></li><li><span class="ft t-core">CORE</span><span class="fx">Multiple returns variants: direct, 3PL, client returns</span></li></ul></details>
+      <details class="card"><summary><div class="card-top"><h4>Returns Receiving</h4><div class="badges"><span class="b mob">MOBILE</span><span class="b v2">AG</span></div></div><p>Receive returned shipments and capture condition at the dock.</p><div class="cardfoot"><span class="cue">4 features <span class="chev">▾</span></span></div></summary><ul class="l2"><li><span class="ft t-core">CORE</span><span class="fx">Classical returns receiving and induction</span></li><li><span class="ft t-core">CORE</span><span class="fx">Receive last-mile vehicle returns</span></li><li><span class="ft t-core">CORE</span><span class="fx">Reattempt order separation and mixing</span></li><li><span class="ft t-core">CORE</span><span class="fx">Reattempt order separation and mixing</span></li></ul></details>
+      <details class="card"><summary><div class="card-top"><h4>Returns Putaway</h4><div class="badges"><span class="b mob">MOBILE</span><span class="b v2">AG</span></div></div><p>Putaway graded returns to sellable, quarantine or scrap locations.</p><div class="cardfoot"><span class="cue">3 features <span class="chev">▾</span></span></div></summary><ul class="l2"><li><span class="ft t-core">CORE</span><span class="fx">Returns putaway with configurable destination zones</span></li><li><span class="ft t-core">CORE</span><span class="fx">Create warehouse return / reschedule tasks</span></li><li><span class="ft t-core">CORE</span><span class="fx">Execute return / reschedule putaway tasks</span></li></ul></details>
+      <details class="card"><summary><div class="card-top"><h4>Returns Shortage</h4><div class="badges"><span class="b v2">AG</span></div></div><p>Log and manage short / missing units against expected returns.</p><div class="cardfoot"><span class="cue">4 features <span class="chev">▾</span></span></div></summary><ul class="l2"><li class="plain"><span class="fx">Log short / missing units against expected return quantities</span></li><li class="plain"><span class="fx">Shortage reason coding with supervisor sign-off</span></li><li class="plain"><span class="fx">Shortage evidence linkage for claim dispute resolution</span></li><li class="plain"><span class="fx">Shortage roll-up into returns reconciliation and ERP notification</span></li></ul></details>
+      <details class="card"><summary><div class="card-top"><h4>Returns Reconciliation</h4><div class="badges"><span class="b v2">AG</span></div></div><p>Reconcile received returns against original outbound / claims.</p><div class="cardfoot"><span class="cue">3 features <span class="chev">▾</span></span></div></summary><ul class="l2"><li><span class="ft t-integration">INTG</span><span class="fx">RRN (Returns Reconciliation Note) generation + webhook</span></li><li><span class="ft t-integration">INTG</span><span class="fx">RRN created/updated — returns completion</span></li><li><span class="ft t-integration">INTG</span><span class="fx">Trigger return in Delivery Execution App (optional)</span></li></ul></details>
+      <details class="card"><summary><div class="card-top"><h4>Return to Origin (RTO)</h4></div><p>Handle undelivered shipments returning to warehouse of origin.</p><div class="cardfoot"><span class="cue">2 features <span class="chev">▾</span></span></div></summary><ul class="l2"><li><span class="ft t-core">CORE</span><span class="fx">RTO (Return-to-Origin) load item creation and shipment preparation</span></li><li><span class="ft t-core">CORE</span><span class="fx">RTO tracking through the despatch workflow</span></li></ul></details>
+    </div>
+  </section>
+
+  <!-- 09 VAS -->
+  <section>
+    <div class="sec-head"><span class="sec-num">09</span><h2>Value Added Services</h2><span class="count">3 modules</span></div>
+    <p class="sec-desc">Post-storage / pre-dispatch value work — labelling, kitting/bundling and rendering, with paired mobile stations.</p>
+    <div class="grid">
+      <details class="card"><summary><div class="card-top"><h4>VAS (Labelling)</h4><div class="badges"><span class="b mob">MOBILE</span></div></div><p>Apply labels, stickers, MRP &amp; compliance marking at a VAS station.</p><div class="cardfoot"><span class="cue">3 features <span class="chev">▾</span></span></div></summary><ul class="l2"><li><span class="ft t-core">CORE</span><span class="fx">Label printing tasks — auto-generate label print jobs for HUs/shipments</span></li><li><span class="ft t-core">CORE</span><span class="fx">Barcodes &amp; Labels (GS1 standard)</span></li><li><span class="ft t-integration">INTG</span><span class="fx">GS1 standard barcodes &amp; labels</span></li></ul></details>
+      <details class="card"><summary><div class="card-top"><h4>Bundling</h4><div class="badges"><span class="b mob">MOBILE</span></div></div><p>Kit / bundle multiple SKUs into combo units (incl. blind bundling).</p><div class="cardfoot"><span class="cue">3 features <span class="chev">▾</span></span></div></summary><ul class="l2"><li><span class="ft t-core">CORE</span><span class="fx">Kitting</span></li><li><span class="ft t-core">CORE</span><span class="fx">BOM (Bill of Materials) fulfilment — assemble kit from component SKUs</span></li><li><span class="ft t-core">CORE</span><span class="fx">ZIB (Zone-in-Box) operations support</span></li></ul></details>
+      <details class="card"><summary><div class="card-top"><h4>Rendering</h4><div class="badges"><span class="b v2">AG</span></div></div><p>Convert / render raw stock into sellable form (blind conversion).</p><div class="cardfoot"><span class="cue">2 features <span class="chev">▾</span></span></div></summary><ul class="l2"><li><span class="ft t-core">CORE</span><span class="fx">Pre-packing and bundling / repackaging (Rendering)</span></li><li><span class="ft t-core">CORE</span><span class="fx">Pack at last-mile vehicle or order level in hub</span></li></ul></details>
+    </div>
+  </section>
+
+  <!-- 10 SPECIALIZED FLOWS -->
+  <section>
+    <div class="sec-head"><span class="sec-num">10</span><h2>Specialized &amp; Sortation Flows</h2><span class="count">7 modules</span></div>
+    <p class="sec-desc">Purpose-built execution flows — dimensioning/weighing, parcel &amp; light-directed sortation, label generation, and cross-dock (XDock).</p>
+    <div class="grid">
+      <details class="card"><summary><div class="card-top"><h4>DWS</h4><div class="badges"><span class="b mob">MOBILE</span></div></div><p>Dimensioning-Weighing-Scanning capture of HU dims &amp; weight via hardware.</p><div class="cardfoot"><span class="cue">7 features <span class="chev">▾</span></span></div></summary><ul class="l2"><li><span class="ft t-automation">AUTO</span><span class="fx">Integration with DWS machines on conveyor lines</span></li><li><span class="ft t-automation">AUTO</span><span class="fx">Weight and dimension data capture per CHU/HU</span></li><li><span class="ft t-automation">AUTO</span><span class="fx">Measurement validation and QC scoring trigger</span></li><li><span class="ft t-integration">INTG</span><span class="fx">DWS approval workflow with webhook notification</span></li><li><span class="ft t-automation">AUTO</span><span class="fx">DWS (Dimensioning, Weighing &amp; Scanning) machines</span></li><li><span class="ft t-integration">INTG</span><span class="fx">DWS weight and dimension measurement ingestion</span></li><li><span class="ft t-integration">INTG</span><span class="fx">DWS measurement approved — dimensioning/weighing approval</span></li></ul></details>
+      <details class="card"><summary><div class="card-top"><h4>Parcel Sorting</h4><div class="badges"><span class="b mob">MOBILE</span></div></div><p>Sort parcels to destination chutes / bags by route or pincode.</p><div class="cardfoot"><span class="cue">2 features <span class="chev">▾</span></span></div></summary><ul class="l2"><li><span class="ft t-core">CORE</span><span class="fx">Fine-grained parcel-level sorting into bin destinations</span></li><li><span class="ft t-automation">AUTO</span><span class="fx">Bin light integration for parcel sorting operator guidance</span></li></ul></details>
+      <details class="card"><summary><div class="card-top"><h4>Light-Directed Sortation</h4><div class="badges"><span class="b mob">MOBILE</span></div></div><p>PTL / GTL / SBL &amp; linear-sorter put-to-light and get-to-light modes.</p><div class="cardfoot"><span class="cue">13 features <span class="chev">▾</span></span></div></summary><ul class="l2"><li><span class="ft t-automation">AUTO</span><span class="fx">Light-guided picking at fixed pick stations</span></li><li><span class="ft t-automation">AUTO</span><span class="fx">Station slot allocation per SKU and CHU assignment</span></li><li><span class="ft t-automation">AUTO</span><span class="fx">Auto-eject mechanism on slot completion</span></li><li><span class="ft t-automation">AUTO</span><span class="fx">CHU visit tracking and palletisation integration</span></li><li><span class="ft t-automation">AUTO</span><span class="fx">Conveyor integration for automated CHU routing between stations</span></li><li><span class="ft t-automation">AUTO</span><span class="fx">Bin light colour, count, and display state management</span></li><li><span class="ft t-automation">AUTO</span><span class="fx">Arm-based mechanical sorting integrated with WMS</span></li><li><span class="ft t-automation">AUTO</span><span class="fx">Arm allocation across demand items</span></li><li><span class="ft t-automation">AUTO</span><span class="fx">PTL demand conversion for arm-based operations</span></li><li><span class="ft t-automation">AUTO</span><span class="fx">Leftover item handling workflow</span></li><li><span class="ft t-automation">AUTO</span><span class="fx">Pick To Light (PTL)</span></li><li><span class="ft t-automation">AUTO</span><span class="fx">Sort By Light (SBL)</span></li><li><span class="ft t-automation">AUTO</span><span class="fx">Group To Light (GTL)</span></li></ul></details>
+      <details class="card"><summary><div class="card-top"><h4>Label Generator System</h4><div class="badges"><span class="b mob">MOBILE</span></div></div><p>Generate &amp; print HU / SKU / shipping labels on demand.</p><div class="cardfoot"><span class="cue">3 features <span class="chev">▾</span></span></div></summary><ul class="l2"><li><span class="ft t-core">CORE</span><span class="fx">Barcodes &amp; Labels (GS1 standard)</span></li><li><span class="ft t-core">CORE</span><span class="fx">Label printing tasks — auto-generate label print jobs for HUs/shipments</span></li><li><span class="ft t-integration">INTG</span><span class="fx">GS1 standard barcodes &amp; labels</span></li></ul></details>
+      <details class="card"><summary><div class="card-top"><h4>XDock · Task Management</h4></div><p>Cross-dock task orchestration for flow-through (breakbulk) freight.</p><div class="cardfoot"><span class="cue">22 features <span class="chev">▾</span></span></div></summary><ul class="l2"><li><span class="ft t-core">CORE</span><span class="fx">Pre-planned Cross Docking — ERP/OMS allocates, WMS executes</span></li><li><span class="ft t-core">CORE</span><span class="fx">Pre-planned: ASN carries inbound-to-outbound mapping</span></li><li><span class="ft t-core">CORE</span><span class="fx">Pre-planned: Auto-creates putaway task to X-dock staging on receipt</span></li><li><span class="ft t-core">CORE</span><span class="fx">Pull-based: WMS plans at outbound wave creation</span></li><li><span class="ft t-core">CORE</span><span class="fx">Pull-based: Matches outbound orders with inbound receipts</span></li><li><span class="ft t-core">CORE</span><span class="fx">Pull-based: Inbound consideration — Available, At Dock, In Yard, In Transit</span></li><li><span class="ft t-core">CORE</span><span class="fx">Push-based: WMS plans at inbound receipt</span></li><li><span class="ft t-core">CORE</span><span class="fx">Push-based: Customer type &amp; order horizon consideration</span></li><li><span class="ft t-core">CORE</span><span class="fx">Batch consideration: Strict, Override, XX-day override</span></li><li><span class="ft t-core">CORE</span><span class="fx">Without breakbulk — one source, many destinations</span></li><li><span class="ft t-core">CORE</span><span class="fx">Without breakbulk — many sources, many destinations</span></li><li><span class="ft t-core">CORE</span><span class="fx">With breakbulk — one source, many destinations (case to item)</span></li><li><span class="ft t-core">CORE</span><span class="fx">With breakbulk — many sources, many destinations</span></li><li><span class="ft t-core">CORE</span><span class="fx">Direct truck-to-truck transfer without floor unloading</span></li><li><span class="ft t-core">CORE</span><span class="fx">Large inbound truck split into multiple last-mile trucks</span></li><li><span class="ft t-core">CORE</span><span class="fx">Pre-sorted at outbound shipment level</span></li><li><span class="ft t-core">CORE</span><span class="fx">End-to-end X-dock integrated with WMS &amp; Delivery Execution</span></li><li><span class="ft t-core">CORE</span><span class="fx">Modular task configuration per location</span></li><li><span class="ft t-core">CORE</span><span class="fx">X-Dock SKU storage and management</span></li><li><span class="ft t-core">CORE</span><span class="fx">Customer delivery sequence in all X-Dock activities</span></li><li><span class="ft t-core">CORE</span><span class="fx">Visual loading guide per delivery sequence</span></li><li><span class="ft t-core">CORE</span><span class="fx">Android Scanner App + Web Task Mgmt + Delivery App</span></li></ul></details>
+      <details class="card"><summary><div class="card-top"><h4>XDock · Asset Management</h4></div><p>Manage cross-dock assets, cages and rolling equipment.</p><div class="cardfoot"><span class="cue">4 features <span class="chev">▾</span></span></div></summary><ul class="l2"><li class="plain"><span class="fx">Cage, cart and rolling-asset master registration</span></li><li class="plain"><span class="fx">Asset-to-location and asset-to-trip assignment tracking</span></li><li class="plain"><span class="fx">Asset movement audit and custody handover between facilities</span></li><li class="plain"><span class="fx">Asset availability and utilisation visibility for planning</span></li></ul></details>
+      <details class="card"><summary><div class="card-top"><h4>Handover / Docking</h4><div class="badges"><span class="b mob">MOBILE</span></div></div><p>Serialized handover &amp; dock-level docking confirmation flows.</p><div class="cardfoot"><span class="cue">6 features <span class="chev">▾</span></span></div></summary><ul class="l2"><li><span class="ft t-core">CORE</span><span class="fx">High-value item serialisation at inbound</span></li><li><span class="ft t-core">CORE</span><span class="fx">Unique code (UNQ) allocation and tracking per item</span></li><li><span class="ft t-core">CORE</span><span class="fx">Serial number lookup and audit trail</span></li><li><span class="ft t-core">CORE</span><span class="fx">Direct truck-to-truck transfer without floor unloading</span></li><li><span class="ft t-core">CORE</span><span class="fx">Large inbound truck split into multiple last-mile trucks</span></li><li><span class="ft t-core">CORE</span><span class="fx">Pre-sorted at outbound shipment level</span></li></ul></details>
+    </div>
+  </section>
+
+  <!-- 11 ANALYTICS -->
+  <section>
+    <div class="sec-head"><span class="sec-num">11</span><h2>Analytics &amp; Optimization</h2><span class="count">4 modules</span></div>
+    <p class="sec-desc">Decision-support that tunes how the warehouse runs — SKU velocity classification, co-shipping, slotting and dock optimization.</p>
+    <div class="grid">
+      <details class="card"><summary><div class="card-top"><h4>SKU Classification</h4></div><p>ABC / velocity classification of SKUs to drive slotting &amp; strategy.</p><div class="cardfoot"><span class="cue">4 features <span class="chev">▾</span></span></div></summary><ul class="l2"><li><span class="ft t-analytics">ANLY</span><span class="fx">ABC classification based on pick frequency and volume</span></li><li><span class="ft t-analytics">ANLY</span><span class="fx">SKU frequency and volume analysis</span></li><li><span class="ft t-analytics">ANLY</span><span class="fx">Classification audit trails</span></li><li><span class="ft t-analytics">ANLY</span><span class="fx">SKU-to-class mapping for slotting and replenishment decisions</span></li></ul></details>
+      <details class="card"><summary><div class="card-top"><h4>Co-shipping</h4></div><p>Identify SKUs frequently shipped together to co-locate &amp; batch.</p><div class="cardfoot"><span class="cue">4 features <span class="chev">▾</span></span></div></summary><ul class="l2"><li class="plain"><span class="fx">Order-line affinity analysis to identify SKUs frequently shipped together</span></li><li class="plain"><span class="fx">Co-shipping clusters feeding slotting and co-location recommendations</span></li><li class="plain"><span class="fx">Batch / wave grouping suggestions derived from affinity scores</span></li><li class="plain"><span class="fx">Affinity refresh over rolling order-history windows</span></li></ul></details>
+      <details class="card"><summary><div class="card-top"><h4>Product Slotting</h4></div><p>Recommend optimal bin/zone placement by velocity &amp; affinity.</p><div class="cardfoot"><span class="cue">5 features <span class="chev">▾</span></span></div></summary><ul class="l2"><li><span class="ft t-extended">EXT</span><span class="fx">Advanced slotting engine</span></li><li><span class="ft t-extended">EXT</span><span class="fx">Self-learning slotting — auto-updates parameters</span></li><li><span class="ft t-extended">EXT</span><span class="fx">Category × Product class × HU type slotting rules</span></li><li><span class="ft t-core">CORE</span><span class="fx">Outbound pick slotting — dynamically assign optimal bin at wave creation</span></li><li><span class="ft t-core">CORE</span><span class="fx">Advanced slotting engine with self-learning</span></li></ul></details>
+      <details class="card"><summary><div class="card-top"><h4>Docking</h4></div><p>Dock allocation optimization analytics.</p><div class="cardfoot"><span class="cue">3 features <span class="chev">▾</span></span></div></summary><ul class="l2"><li><span class="ft t-extended">EXT</span><span class="fx">Automated door assignment based on bin centre of gravity</span></li><li><span class="ft t-core">CORE</span><span class="fx">Automated door assignment based on bin centre of gravity</span></li><li><span class="ft t-analytics">ANLY</span><span class="fx">Dock utilisation benchmarking</span></li></ul></details>
+    </div>
+  </section>
+
+  <!-- 12 MASTER DATA & HARDWARE -->
+  <section>
+    <div class="sec-head"><span class="sec-num">12</span><h2>Master Data, Hardware &amp; Reports</h2><span class="count">11 modules</span></div>
+    <p class="sec-desc">The configuration backbone — warehouse, storage, SKU, manpower, MHE &amp; infra masters — plus device management and the reporting engine.</p>
+    <div class="grid">
+      <details class="card"><summary><div class="card-top"><h4>Warehouse Master</h4></div><p>Warehouse, zones, SLOC &amp; onboarding configuration.</p><div class="cardfoot"><span class="cue">6 features <span class="chev">▾</span></span></div></summary><ul class="l2"><li><span class="ft t-core">CORE</span><span class="fx">Full multi-warehouse support from day one</span></li><li><span class="ft t-core">CORE</span><span class="fx">Per-warehouse configuration and feature flags</span></li><li><span class="ft t-core">CORE</span><span class="fx">Task strategy configuration per warehouse</span></li><li><span class="ft t-core">CORE</span><span class="fx">Storage structure: Areas → Zones → Bins → Activity Zones</span></li><li><span class="ft t-core">CORE</span><span class="fx">Area types: Inventory, Damage, Return, P&amp;D, Staging, Unresolved</span></li><li><span class="ft t-core">CORE</span><span class="fx">Zone type definitions: Bulk, Active Pick, Peripheral, Activity</span></li></ul></details>
+      <details class="card"><summary><div class="card-top"><h4>Storage Management</h4><div class="badges"><span class="b v2">AG</span></div></div><p>Storage-bin master, bin types, capacities &amp; storage rules.</p><div class="cardfoot"><span class="cue">8 features <span class="chev">▾</span></span></div></summary><ul class="l2"><li><span class="ft t-core">CORE</span><span class="fx">Storage modes: Single-deep, Multi-deep, Fixed bin, Mixed</span></li><li><span class="ft t-core">CORE</span><span class="fx">HU levels: Pallets (L3), Cases (L2), Packs (L1), Eaches (L0)</span></li><li><span class="ft t-core">CORE</span><span class="fx">Bin attributes: capacity, single/multi-product, MHE type</span></li><li><span class="ft t-core">CORE</span><span class="fx">Bin-type capacity rules and dimension constraints</span></li><li><span class="ft t-core">CORE</span><span class="fx">Rainbow pallet &amp; rainbow case/crate storage</span></li><li><span class="ft t-core">CORE</span><span class="fx">Bin freeze status: Blocked / Active / Inactive</span></li><li><span class="ft t-core">CORE</span><span class="fx">Multi-batch mixing: N/A, Day, Rolling Week, Rolling Month</span></li><li><span class="ft t-extended">EXT</span><span class="fx">Storage system configuration</span></li></ul></details>
+      <details class="card"><summary><div class="card-top"><h4>SKU Management</h4></div><p>SKU parameter master and bulk parameter updates.</p><div class="cardfoot"><span class="cue">5 features <span class="chev">▾</span></span></div></summary><ul class="l2"><li><span class="ft t-core">CORE</span><span class="fx">Pack specifications (Pallet, Cases, Crates, Eaches)</span></li><li><span class="ft t-core">CORE</span><span class="fx">Batch / lot number management</span></li><li><span class="ft t-core">CORE</span><span class="fx">Customer × Category specific shelf life</span></li><li><span class="ft t-core">CORE</span><span class="fx">Barcodes &amp; Labels (GS1 standard)</span></li><li><span class="ft t-integration">INTG</span><span class="fx">SKU and batch master data pull from ERP</span></li></ul></details>
+      <details class="card"><summary><div class="card-top"><h4>Manpower Master</h4></div><p>Employee / manpower roster and role assignment.</p><div class="cardfoot"><span class="cue">3 features <span class="chev">▾</span></span></div></summary><ul class="l2"><li><span class="ft t-core">CORE</span><span class="fx">Worker profiles with role assignment</span></li><li><span class="ft t-core">CORE</span><span class="fx">Device login and session management via HHT</span></li><li><span class="ft t-core">CORE</span><span class="fx">Worker attribute management (skills, certifications)</span></li></ul></details>
+      <details class="card"><summary><div class="card-top"><h4>MHE Master</h4><div class="badges"><span class="b mob">MOBILE</span></div></div><p>Material-handling-equipment master (forklifts, trolleys, scanners).</p><div class="cardfoot"><span class="cue">4 features <span class="chev">▾</span></span></div></summary><ul class="l2"><li><span class="ft t-core">CORE</span><span class="fx">MHE kind definitions and instance registration</span></li><li><span class="ft t-core">CORE</span><span class="fx">MHE-to-UOM eligibility mapping (e.g. forklift handles pallet UOM only)</span></li><li><span class="ft t-core">CORE</span><span class="fx">MHE operational state tracking</span></li><li><span class="ft t-core">CORE</span><span class="fx">Worker-to-MHE assignment and de-assignment events</span></li></ul></details>
+      <details class="card"><summary><div class="card-top"><h4>Products Master</h4></div><p>Product catalog &amp; attribute management.</p><div class="cardfoot"><span class="cue">3 features <span class="chev">▾</span></span></div></summary><ul class="l2"><li><span class="ft t-core">CORE</span><span class="fx">Pack specifications (Pallet, Cases, Crates, Eaches)</span></li><li><span class="ft t-integration">INTG</span><span class="fx">SKU and batch master data pull from ERP</span></li><li><span class="ft t-integration">INTG</span><span class="fx">GS1 standard barcodes &amp; labels</span></li></ul></details>
+      <details class="card"><summary><div class="card-top"><h4>Infra Master</h4></div><p>Physical infrastructure &amp; facility configuration.</p><div class="cardfoot"><span class="cue">4 features <span class="chev">▾</span></span></div></summary><ul class="l2"><li><span class="ft t-core">CORE</span><span class="fx">Storage structure: Areas → Zones → Bins → Activity Zones</span></li><li><span class="ft t-core">CORE</span><span class="fx">Area types: Inventory, Damage, Return, P&amp;D, Staging, Unresolved</span></li><li><span class="ft t-core">CORE</span><span class="fx">Zone type definitions: Bulk, Active Pick, Peripheral, Activity</span></li><li><span class="ft t-core">CORE</span><span class="fx">Cloud-native — no on-site server required</span></li></ul></details>
+      <details class="card"><summary><div class="card-top"><h4>Hardware Dashboard</h4></div><p>Health &amp; connectivity dashboard for connected devices.</p><div class="cardfoot"><span class="cue">6 features <span class="chev">▾</span></span></div></summary><ul class="l2"><li><span class="ft t-automation">AUTO</span><span class="fx">PLC integration</span></li><li><span class="ft t-automation">AUTO</span><span class="fx">Hardware configuration</span></li><li><span class="ft t-automation">AUTO</span><span class="fx">Pulse / restart management</span></li><li><span class="ft t-automation">AUTO</span><span class="fx">Predictive maintenance</span></li><li><span class="ft t-integration">INTG</span><span class="fx">Physical light controller registration and state tracking</span></li><li><span class="ft t-integration">INTG</span><span class="fx">Real-time bin light state persistence</span></li></ul></details>
+      <details class="card"><summary><div class="card-top"><h4>Device Management</h4></div><p>Register &amp; manage scanners, printers, DWS &amp; IoT devices.</p><div class="cardfoot"><span class="cue">9 features <span class="chev">▾</span></span></div></summary><ul class="l2"><li><span class="ft t-automation">AUTO</span><span class="fx">PLC integration via IoT Gateway</span></li><li><span class="ft t-automation">AUTO</span><span class="fx">DWS (Dimensioning, Weighing &amp; Scanning) machines</span></li><li><span class="ft t-core">CORE</span><span class="fx">Android 7.0 or higher</span></li><li><span class="ft t-core">CORE</span><span class="fx">Quad Core 1.2GHz, 3 GB RAM</span></li><li><span class="ft t-core">CORE</span><span class="fx">Tablet 10.1&quot; | Smartphone ≥5&quot;</span></li><li><span class="ft t-core">CORE</span><span class="fx">Without automation: 3G/broadband, 256 kbit/s</span></li><li><span class="ft t-core">CORE</span><span class="fx">With automation: 4G/Wi-Fi, 1 Mbit/s</span></li><li><span class="ft t-integration">INTG</span><span class="fx">Bin lights via AWS IoT Core (MQTT)</span></li><li><span class="ft t-integration">INTG</span><span class="fx">Bin lights via Stackbox custom IoT gateway</span></li></ul></details>
+      <details class="card"><summary><div class="card-top"><h4>Reports</h4></div><p>Operational &amp; async report generation across all modules.</p><div class="cardfoot"><span class="cue">4 features <span class="chev">▾</span></span></div></summary><ul class="l2"><li><span class="ft t-analytics">ANLY</span><span class="fx">Async report generation (job queue, event-driven, no blocking)</span></li><li><span class="ft t-analytics">ANLY</span><span class="fx">Report job state machine with progress tracking</span></li><li><span class="ft t-analytics">ANLY</span><span class="fx">Fill rate &amp; inventory visibility reporting</span></li><li><span class="ft t-analytics">ANLY</span><span class="fx">Operational KPI tracking</span></li></ul></details>
+      <details class="card"><summary><div class="card-top"><h4>Employee Management</h4></div><p>Classic manpower create / manage screens.</p><div class="cardfoot"><span class="cue">2 features <span class="chev">▾</span></span></div></summary><ul class="l2"><li><span class="ft t-core">CORE</span><span class="fx">Session auto-expiry and timeout detection</span></li><li><span class="ft t-core">CORE</span><span class="fx">Worker login audit trails</span></li></ul></details>
+    </div>
+  </section>
+
+
+  <section>
+    <div class="sec-head"><span class="sec-num">13</span><h2>Platform &amp; Architecture</h2><span class="count">13 modules</span></div>
+    <p class="sec-desc">The architectural substrate the operational modules run on — the intelligence layer, orchestration model, cloud runtime, configurability and the product components (WMS, WES, WDS, W-SIM) that make up the platform.</p>
+    <div class="grid"><details class="card"><summary><div class="card-top"><h4>Intelligent Core (ML/AI)</h4></div><p>ML-driven planning, optimisation and self-tuning parameters across every flow.</p><div class="cardfoot"><span class="cue">4 features <span class="chev">▾</span></span></div></summary><ul class="l2"><li><span class="ft t-core">CORE</span><span class="fx">Intelligent — ML/AI-powered planning &amp; optimisation</span></li><li><span class="ft t-core">CORE</span><span class="fx">Advanced task assignment &amp; zone load balancing (ML)</span></li><li><span class="ft t-core">CORE</span><span class="fx">Adaptive — self-learning &amp; self-updating parameters</span></li><li><span class="ft t-extended">EXT</span><span class="fx">Extended advanced capabilities (multi-agent orchestration)</span></li></ul></details><details class="card"><summary><div class="card-top"><h4>Unified Orchestration</h4></div><p>One engine coordinating people and machines through event-driven services.</p><div class="cardfoot"><span class="cue">4 features <span class="chev">▾</span></span></div></summary><ul class="l2"><li><span class="ft t-core">CORE</span><span class="fx">Unified — Orchestrates all resources (man &amp; machine)</span></li><li><span class="ft t-automation">AUTO</span><span class="fx">IoT-based Warehouse Execution System (WES)</span></li><li><span class="ft t-integration">INTG</span><span class="fx">Vendor-agnostic automation integration (plug &amp; play)</span></li><li><span class="ft t-core">CORE</span><span class="fx">Event-driven microservices — &#x27;Warehouse as an API&#x27;</span></li></ul></details><details class="card"><summary><div class="card-top"><h4>Workforce Engagement</h4></div><p>Mobile-first, gamified experience designed for a new-generation workforce.</p><div class="cardfoot"><span class="cue">2 features <span class="chev">▾</span></span></div></summary><ul class="l2"><li><span class="ft t-core">CORE</span><span class="fx">Engaging — Intuitive mobile app for new-gen workforce</span></li><li><span class="ft t-core">CORE</span><span class="fx">Gamification &amp; behavioural science for worker motivation</span></li></ul></details><details class="card"><summary><div class="card-top"><h4>Cloud-Native Runtime</h4></div><p>Horizontally scalable microservices with no on-site server footprint.</p><div class="cardfoot"><span class="cue">4 features <span class="chev">▾</span></span></div></summary><ul class="l2"><li><span class="ft t-core">CORE</span><span class="fx">Cloud Native — microservices, horizontally scalable</span></li><li><span class="ft t-core">CORE</span><span class="fx">No on-site server required (cloud-hosted)</span></li><li><span class="ft t-core">CORE</span><span class="fx">HHT (GraphQL API for mobile/handheld devices)</span></li><li><span class="ft t-core">CORE</span><span class="fx">Web portal for supervisors and managers (REST API)</span></li></ul></details><details class="card"><summary><div class="card-top"><h4>Configurability</h4></div><p>Parameter-driven behaviour — no custom code to change how a site operates.</p><div class="cardfoot"><span class="cue">3 features <span class="chev">▾</span></span></div></summary><ul class="l2"><li><span class="ft t-core">CORE</span><span class="fx">300+ configurable parameters — no custom coding needed</span></li><li><span class="ft t-core">CORE</span><span class="fx">Resource definition</span></li><li><span class="ft t-core">CORE</span><span class="fx">Logical inventory management by owner</span></li></ul></details><details class="card"><summary><div class="card-top"><h4>Audit &amp; Traceability</h4></div><p>End-to-end audit of movements and tasks, with batch taint and co-mingling control.</p><div class="cardfoot"><span class="cue">4 features <span class="chev">▾</span></span></div></summary><ul class="l2"><li><span class="ft t-core">CORE</span><span class="fx">Full end-to-end audit logging of all inventory movements &amp; tasks</span></li><li><span class="ft t-core">CORE</span><span class="fx">SKU batch/lot tracking at quant level</span></li><li><span class="ft t-core">CORE</span><span class="fx">Taint and incompatibility rules — prevent co-mingling of batches</span></li><li><span class="ft t-core">CORE</span><span class="fx">Taint category configuration per SKU or product class</span></li></ul></details><details class="card"><summary><div class="card-top"><h4>SB WMS</h4></div><p>Core warehouse management — ERP integration, orders, waves and task assignment.</p><div class="cardfoot"><span class="cue">3 features <span class="chev">▾</span></span></div></summary><ul class="l2"><li><span class="ft t-integration">INTG</span><span class="fx">ERP integration (SAP, Oracle, DMS, Ivy, SYSPRO, etc.)</span></li><li><span class="ft t-core">CORE</span><span class="fx">Wave planning &amp; scheduling</span></li><li><span class="ft t-core">CORE</span><span class="fx">Task creation &amp; assignment</span></li></ul></details><details class="card"><summary><div class="card-top"><h4>SB WES</h4></div><p>Warehouse execution — automation planning, conveyor routing, PTL/SBL, AS/RS.</p><div class="cardfoot"><span class="cue">4 features <span class="chev">▾</span></span></div></summary><ul class="l2"><li><span class="ft t-automation">AUTO</span><span class="fx">Automation task planning &amp; dynamic orchestration</span></li><li><span class="ft t-automation">AUTO</span><span class="fx">Conveyor routing</span></li><li><span class="ft t-automation">AUTO</span><span class="fx">PTL / SBL slotting</span></li><li><span class="ft t-automation">AUTO</span><span class="fx">AS/RS interleaving</span></li></ul></details><details class="card"><summary><div class="card-top"><h4>SB WDS</h4></div><p>Warehouse design studio — slotting, layout, strategy and productivity engineering.</p><div class="cardfoot"><span class="cue">6 features <span class="chev">▾</span></span></div></summary><ul class="l2"><li><span class="ft t-extended">EXT</span><span class="fx">Slotting design tools</span></li><li><span class="ft t-extended">EXT</span><span class="fx">Layout design</span></li><li><span class="ft t-extended">EXT</span><span class="fx">Productivity engineering</span></li><li><span class="ft t-extended">EXT</span><span class="fx">Strategy design</span></li><li><span class="ft t-extended">EXT</span><span class="fx">Layout design tools</span></li><li><span class="ft t-extended">EXT</span><span class="fx">Productivity strategy design</span></li></ul></details><details class="card"><summary><div class="card-top"><h4>W-SIM</h4></div><p>Simulation and emulation for pre-deployment validation of automated designs.</p><div class="cardfoot"><span class="cue">4 features <span class="chev">▾</span></span></div></summary><ul class="l2"><li><span class="ft t-extended">EXT</span><span class="fx">Automated warehouse design simulation</span></li><li><span class="ft t-extended">EXT</span><span class="fx">Emulation tools for pre-deployment testing</span></li><li><span class="ft t-extended">EXT</span><span class="fx">Pre-deployment simulation for automated warehouse design</span></li><li><span class="ft t-extended">EXT</span><span class="fx">Emulation tools for system validation</span></li></ul></details><details class="card"><summary><div class="card-top"><h4>Labour Productivity</h4></div><p>Benchmarking and performance-engineering tooling for labour standards.</p><div class="cardfoot"><span class="cue">2 features <span class="chev">▾</span></span></div></summary><ul class="l2"><li><span class="ft t-extended">EXT</span><span class="fx">Labour productivity benchmarking</span></li><li><span class="ft t-extended">EXT</span><span class="fx">Performance engineering tools</span></li></ul></details><details class="card"><summary><div class="card-top"><h4>Warehouse Types Supported</h4></div><p>Plant, DC, FC, RM, dry/frozen, damage-disposal and shop-floor deployments.</p><div class="cardfoot"><span class="cue">5 features <span class="chev">▾</span></span></div></summary><ul class="l2"><li><span class="ft t-core">CORE</span><span class="fx">Plant / DC / FC / Distributor FG warehouse management</span></li><li><span class="ft t-core">CORE</span><span class="fx">Raw Material (RM) warehouse management</span></li><li><span class="ft t-core">CORE</span><span class="fx">Dry &amp; frozen warehouse management</span></li><li><span class="ft t-core">CORE</span><span class="fx">Damaged &amp; disposal warehouse management</span></li><li><span class="ft t-core">CORE</span><span class="fx">Manufacturing shop floor use cases</span></li></ul></details><details class="card"><summary><div class="card-top"><h4>CHU Management</h4></div><p>Container handling unit lifecycle from packing through despatch, with audit.</p><div class="cardfoot"><span class="cue">4 features <span class="chev">▾</span></span></div></summary><ul class="l2"><li><span class="ft t-core">CORE</span><span class="fx">Full CHU lifecycle: creation → packing → closing → despatch</span></li><li><span class="ft t-core">CORE</span><span class="fx">Trip tracking per CHU</span></li><li><span class="ft t-core">CORE</span><span class="fx">Line inventory and transaction audit per CHU</span></li><li><span class="ft t-integration">INTG</span><span class="fx">CHU status updates with downstream event triggers</span></li></ul></details></div>
+  </section>
+
+  <section>
+    <div class="sec-head"><span class="sec-num">14</span><h2>Automation Hardware &amp; Integrations</h2><span class="count">8 modules</span></div>
+    <p class="sec-desc">The physical and system edges of the platform — supported automation classes, Stackbox-built PTL hardware and EchoView, plus the ERP, OMS, conveyor and webhook integration surface.</p>
+    <div class="grid"><details class="card"><summary><div class="card-top"><h4>Supported Automation Systems</h4></div><p>Vendor-agnostic support across conveyor, AS/RS, AMR/robotics and shuttle systems.</p><div class="cardfoot"><span class="cue">5 features <span class="chev">▾</span></span></div></summary><ul class="l2"><li><span class="ft t-automation">AUTO</span><span class="fx">Conveyor systems</span></li><li><span class="ft t-automation">AUTO</span><span class="fx">AS/RS (Automated Storage &amp; Retrieval Systems)</span></li><li><span class="ft t-automation">AUTO</span><span class="fx">Robotics / AMR (Autonomous Mobile Robots)</span></li><li><span class="ft t-automation">AUTO</span><span class="fx">Shuttle systems</span></li><li><span class="ft t-automation">AUTO</span><span class="fx">Conveyor traffic routing via ML algorithms</span></li></ul></details><details class="card"><summary><div class="card-top"><h4>SBX PTL Hardware</h4></div><p>Stackbox-built pick-to-light hardware — edge lights, sealed build, plug &amp; play.</p><div class="cardfoot"><span class="cue">7 features <span class="chev">▾</span></span></div></summary><ul class="l2"><li><span class="ft t-hardware">HW</span><span class="fx">Edge lights for bin visibility in long racks &amp; narrow aisles</span></li><li><span class="ft t-hardware">HW</span><span class="fx">1-inch large multi-colour display — reduces visual fatigue</span></li><li><span class="ft t-hardware">HW</span><span class="fx">Self-calibrating touch sensor — auto-drift &amp; noise filter</span></li><li><span class="ft t-hardware">HW</span><span class="fx">Water &amp; dust resistant (fully sealed)</span></li><li><span class="ft t-hardware">HW</span><span class="fx">Plug &amp; play — commissioning under 10 minutes</span></li><li><span class="ft t-hardware">HW</span><span class="fx">Supports up to 120 lights per controller</span></li><li><span class="ft t-hardware">HW</span><span class="fx">Just-snap-and-go installation with concealed flat cable</span></li></ul></details><details class="card"><summary><div class="card-top"><h4>SBX EchoView</h4></div><p>On-screen mirror of the physical PTL station for hands-free guided work.</p><div class="cardfoot"><span class="cue">5 features <span class="chev">▾</span></span></div></summary><ul class="l2"><li><span class="ft t-automation">AUTO</span><span class="fx">Real-time on-screen mirror of physical PTL workstation</span></li><li><span class="ft t-automation">AUTO</span><span class="fx">Hands-free operation (no HHD device needed)</span></li><li><span class="ft t-automation">AUTO</span><span class="fx">Faster picking &amp; sorting — instant visual guidance</span></li><li><span class="ft t-automation">AUTO</span><span class="fx">Improved accuracy — visual guide for correct bin selection</span></li><li><span class="ft t-automation">AUTO</span><span class="fx">Reduced training time for new workers</span></li></ul></details><details class="card"><summary><div class="card-top"><h4>Conveyor &amp; WCS Integration</h4></div><p>Bidirectional conveyor control, induction scans, divert commands and AMR triggers.</p><div class="cardfoot"><span class="cue">4 features <span class="chev">▾</span></span></div></summary><ul class="l2"><li><span class="ft t-integration">INTG</span><span class="fx">Bidirectional conveyor control (WCS/CCS)</span></li><li><span class="ft t-integration">INTG</span><span class="fx">HU barcode scan ingestion from conveyor induction points</span></li><li><span class="ft t-integration">INTG</span><span class="fx">Divert/sort destination routing commands to divert arms</span></li><li><span class="ft t-integration">INTG</span><span class="fx">AMR (Autonomous Mobile Robot) task creation triggers on scan events</span></li></ul></details><details class="card"><summary><div class="card-top"><h4>ERP Integration</h4></div><p>Inventory snapshot sync plus GRN and GIN push on inbound / outbound completion.</p><div class="cardfoot"><span class="cue">3 features <span class="chev">▾</span></span></div></summary><ul class="l2"><li><span class="ft t-integration">INTG</span><span class="fx">ERP inventory sync — real-time snapshot ingestion and storage</span></li><li><span class="ft t-integration">INTG</span><span class="fx">GRN push webhook on inbound completion</span></li><li><span class="ft t-integration">INTG</span><span class="fx">GIN push webhook on outbound load completion</span></li></ul></details><details class="card"><summary><div class="card-top"><h4>OMS Integration</h4></div><p>CHU estimate push and returns-reconciliation notification back to OMS.</p><div class="cardfoot"><span class="cue">2 features <span class="chev">▾</span></span></div></summary><ul class="l2"><li><span class="ft t-integration">INTG</span><span class="fx">CHU volume/weight estimate push to OMS</span></li><li><span class="ft t-integration">INTG</span><span class="fx">RRN push to OMS on returns completion</span></li></ul></details><details class="card"><summary><div class="card-top"><h4>Outbound Webhooks</h4></div><p>Event delivery with per-warehouse targeting, custom headers, retries and history.</p><div class="cardfoot"><span class="cue">5 features <span class="chev">▾</span></span></div></summary><ul class="l2"><li><span class="ft t-integration">INTG</span><span class="fx">GRN created/updated — inbound receiving completion</span></li><li><span class="ft t-integration">INTG</span><span class="fx">ERP inventory updated — inventory sync completion</span></li><li><span class="ft t-integration">INTG</span><span class="fx">CHU estimate — OMS volume/weight push</span></li><li><span class="ft t-integration">INTG</span><span class="fx">Shipment created — external shipment trigger</span></li><li><span class="ft t-integration">INTG</span><span class="fx">Custom headers, per-warehouse targeting, retry attempts, invocation history</span></li></ul></details><details class="card"><summary><div class="card-top"><h4>Ecosystem Integrations</h4></div><p>TMS, third-party warehouse systems and the Delivery Execution App.</p><div class="cardfoot"><span class="cue">3 features <span class="chev">▾</span></span></div></summary><ul class="l2"><li><span class="ft t-integration">INTG</span><span class="fx">TMS — Transportation Management System</span></li><li><span class="ft t-integration">INTG</span><span class="fx">3rd party warehouse systems</span></li><li><span class="ft t-integration">INTG</span><span class="fx">Delivery Execution App</span></li></ul></details></div>
+  </section>
+  <!-- ENGINE SERVICES -->
+  <section>
+    <div class="sec-head"><span class="sec-num">◆</span><h2>Platform &amp; Engine Services</h2><span class="count">falcon-wms/apps</span></div>
+    <p class="sec-desc">Backend service apps that power the portal and mobile surfaces — the orchestration, control and integration layer behind every flow above.</p>
+    <div class="svc-grid">
+      <div class="svc"><h4>tasks</h4><p>Core task-orchestration engine — OMS, loading, HU-movement, IRA, returns, sortation &amp; session lifecycle.</p></div>
+      <div class="svc"><h4>yms</h4><p>Yard-management service — gate, dock, appointment &amp; vehicle event processing.</p></div>
+      <div class="svc"><h4>cincout</h4><p>Count-in / count-out engine backing IRA discrepancy clearance.</p></div>
+      <div class="svc"><h4>breakbulk</h4><p>Cross-dock / XDock flow-through and breakbulk processing.</p></div>
+      <div class="svc"><h4>sortation · conveyor-control</h4><p>PTL / GTL / linear-sorter and conveyor hardware control.</p></div>
+      <div class="svc"><h4>device-gateway · iot</h4><p>Device &amp; IoT gateway for scanners, printers, DWS and sensors.</p></div>
+      <div class="svc"><h4>vision</h4><p>Computer-vision service powering SBX Hawk-i surveillance.</p></div>
+      <div class="svc"><h4>sentinel</h4><p>Monitoring / alerting &amp; operational guardrails service.</p></div>
+      <div class="svc"><h4>storage</h4><p>Storage &amp; bin-management domain service.</p></div>
+      <div class="svc"><h4>analytics</h4><p>Analytics engine for classification, slotting &amp; co-shipping.</p></div>
+      <div class="svc"><h4>assets</h4><p>Asset &amp; equipment management service.</p></div>
+      <div class="svc"><h4>webhooks · outbox</h4><p>Outbound integration events &amp; reliable message delivery.</p></div>
+      <div class="svc"><h4>panel-gateway</h4><p>API gateway fronting the web portal.</p></div>
+      <div class="svc"><h4>cincout · vehicle-sorting</h4><p>Vehicle-sortation task processing.</p></div>
+      <div class="svc"><h4>backbone-core</h4><p>Shared platform core — auth, org, permissions &amp; master-data foundation.</p></div>
+    </div>
+  </section>
+
+  <footer>
+    <span class="mono">Generated 2026-08-13</span>
+  </footer>
+
+</div>
+
+<script>
+  // Accordion: opening one card collapses the rest; a click on empty space collapses all.
+  document.addEventListener('click', function (e) {
+    var card = e.target.closest ? e.target.closest('details.card') : null;
+    var open = document.querySelectorAll('details.card[open]');
+    for (var i = 0; i < open.length; i++) {
+      if (open[i] !== card) open[i].open = false;
+    }
+  });
+  // Esc also collapses everything.
+  document.addEventListener('keydown', function (e) {
+    if (e.key !== 'Escape') return;
+    var open = document.querySelectorAll('details.card[open]');
+    for (var i = 0; i < open.length; i++) open[i].open = false;
+  });
+
+  // Expand everything for print, restore afterwards.
+  (function () {
+    var saved = [];
+    function expand() {
+      saved = [];
+      document.querySelectorAll('details.card').forEach(function (d) {
+        saved.push([d, d.open]); d.open = true;
+      });
+    }
+    function restore() { saved.forEach(function (p) { p[0].open = p[1]; }); saved = []; }
+    if (window.matchMedia) {
+      var mq = window.matchMedia('print');
+      mq.addEventListener ? mq.addEventListener('change', function (e) { e.matches ? expand() : restore(); })
+                          : mq.addListener(function (e) { e.matches ? expand() : restore(); });
+    }
+    window.addEventListener('beforeprint', expand);
+    window.addEventListener('afterprint', restore);
+  })();
+
+  // Expand all / collapse all
+  document.addEventListener('DOMContentLoaded', function () {
+    var bar = document.getElementById('bulk');
+    if (!bar) return;
+    bar.addEventListener('click', function (e) {
+      var act = e.target.getAttribute && e.target.getAttribute('data-act');
+      if (!act) return;
+      document.querySelectorAll('details.card').forEach(function (d) { d.open = (act === 'open'); });
+    });
+  });
+</script>
+</body>
+</html>
